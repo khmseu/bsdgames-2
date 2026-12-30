@@ -37,6 +37,8 @@ original units are ported:
 - `ram.c` — collisions with Klingons, bases, and stars
 - `dumpme.c` — black-hole and negative-barrier displacement
 - `move.c` — warp/impulse movement, navigation, collisions, and boundaries
+- `impulse.c` — impulse power movement and warnings
+- `warp.c` — warp movement, engine damage, and time portals
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added

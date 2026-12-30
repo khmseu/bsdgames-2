@@ -288,8 +288,16 @@ export interface OtherState {
   nkling: number;
   fast: boolean;
   starbase: Coordinate;
-  snapshot: Uint8Array;
+  snapshot: WarpSnapshot | null;
   statreport: boolean;
+}
+
+export interface WarpSnapshot {
+  Quad: Quadrant[][];
+  Event: TrekEvent[];
+  Now: Omit<CurrentState, "eventptr"> & {
+    eventptr: Array<number | null>;
+  };
 }
 
 export interface GameState {
@@ -433,7 +441,7 @@ export function createGameState(): GameState {
       nkling: 0,
       fast: false,
       starbase: { x: 0, y: 0 },
-      snapshot: new Uint8Array(),
+      snapshot: null,
       statreport: false,
     },
     Trace: 0,
