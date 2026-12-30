@@ -34,6 +34,7 @@ function percentage(value: number, total: number): number {
   return Math.trunc((100 * value) / total + 0.5);
 }
 
+/** Copy mutable galaxy state and encode event references as stable indices. */
 function captureSnapshot(state: GameState): WarpSnapshot {
   return {
     Quad: state.Quad.map((row) => row.map((quadrant) => ({ ...quadrant }))),
@@ -48,6 +49,7 @@ function captureSnapshot(state: GameState): WarpSnapshot {
   };
 }
 
+/** Restore copied state and reconnect event-pointer slots by their indices. */
 function restoreSnapshot(state: GameState, snapshot: WarpSnapshot): void {
   state.Quad = snapshot.Quad.map((row) =>
     row.map((quadrant) => ({ ...quadrant })),
@@ -197,6 +199,7 @@ export function warp(
   state.Ship.shldup = false;
 }
 
+/** Save the world portion copied by E_SNAP for a later negative time portal. */
 export function captureTimeSnapshot(state: GameState): void {
   state.Etc.snapshot = captureSnapshot(state);
 }

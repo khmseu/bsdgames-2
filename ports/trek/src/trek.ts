@@ -174,6 +174,7 @@ export const DEVICES = [
   { name: "*ERR 15*", person: "Nobody" },
 ] as const;
 
+/** Galaxy-chart state for one quadrant and its system/distress encoding. */
 export interface Quadrant {
   bases: number;
   klings: number;
@@ -183,6 +184,7 @@ export interface Quadrant {
   qsystemname: number;
 }
 
+/** One scheduled or hidden event in the dynamic event list. */
 export interface TrekEvent {
   x: number;
   y: number;
@@ -197,6 +199,7 @@ export interface TrekEvent {
  * 0 is unallocated, E_HIDDEN is not reportable by a damaged radio, and
  * E_GHOST represents an already-expired distress report.
  */
+/** Current per-quadrant Klingon position, power, and navigation distances. */
 export interface Klingon {
   x: number;
   y: number;
@@ -211,6 +214,7 @@ export interface Coordinate {
   y: number;
 }
 
+/** Mutable ship status, position, resources, equipment, and condition. */
 export interface ShipState {
   warp: number;
   warp2: number;
@@ -236,6 +240,7 @@ export interface ShipState {
   distressed: number;
 }
 
+/** Scoring and player choices retained for the life of the current game. */
 export interface GameCounters {
   killk: number;
   deaths: number;
@@ -253,6 +258,7 @@ export interface GameCounters {
   captives: number;
 }
 
+/** Per-command timing and flags consumed by events and attacks. */
 export interface MoveState {
   free: boolean;
   endgame: number;
@@ -262,6 +268,7 @@ export interface MoveState {
   time: number;
 }
 
+/** Baselines and tuning factors used by movement, damage, and event logic. */
 export interface Parameters {
   bases: number;
   klings: number;
@@ -295,6 +302,7 @@ export interface Parameters {
   energylow: number;
 }
 
+/** Live game totals, event references, and known starbase coordinates. */
 export interface CurrentState {
   bases: number;
   klings: number;
@@ -306,6 +314,7 @@ export interface CurrentState {
   base: Coordinate[];
 }
 
+/** Auxiliary lists and flags, including time-portal rollback state. */
 export interface OtherState {
   klingon: Klingon[];
   nkling: number;
@@ -324,6 +333,7 @@ export interface WarpSnapshot {
   };
 }
 
+/** Complete portable equivalent of trek's original global state. */
 export interface GameState {
   Quad: Quadrant[][];
   Sect: string[][];
@@ -363,6 +373,7 @@ const klingon = (): Klingon => ({
   srndreq: 0,
 });
 
+/** Build an independent, zero-initialized state for a new game or test. */
 export function createGameState(): GameState {
   return {
     Quad: Array.from({ length: NQUADS }, () =>

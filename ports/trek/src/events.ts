@@ -47,6 +47,7 @@ import {
 } from "./trek.js";
 
 export interface EventDependencies {
+  /** Platform operations invoked by the otherwise pure event processor. */
   random: Random;
   write(text: string): void;
   confirmRestCancel(): boolean;

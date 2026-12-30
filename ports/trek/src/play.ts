@@ -19,6 +19,10 @@ export interface PlayDependencies {
   invalidCommand(command: string): void;
 }
 
+/**
+ * Original abbreviated command spellings. `value2` carries mode flags shared
+ * by otherwise identical command handlers.
+ */
 export const COMMAND_TABLE: ReadonlyArray<Conversion<string>> = [
   { abbreviation: "abandon", full: "", value: "abandon" },
   { abbreviation: "ca", full: "pture", value: "capture" },
@@ -45,6 +49,7 @@ export const COMMAND_TABLE: ReadonlyArray<Conversion<string>> = [
   { abbreviation: "w", full: "arp", value: "setwarp" },
 ];
 
+/** Resolve the first original abbreviation match for a command token. */
 export function resolveCommand(command: string) {
   if (command === "?") return undefined;
   return getcodpar(command, COMMAND_TABLE);

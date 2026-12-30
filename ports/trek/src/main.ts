@@ -61,6 +61,7 @@ import { warp } from "./warp.js";
 import { win } from "./win.js";
 
 class GameFinished extends Error {
+  /** Collect piped or interactive lines without losing already-buffered input. */
   constructor() {
     super("game finished");
   }
@@ -97,6 +98,7 @@ class Runtime {
     stdout.write(text);
   };
 
+  /** Read one token stream, preserving command parameters for later prompts. */
   private async prompt(label: string): Promise<string> {
     if (this.pending.length > 0) return this.pending.shift()!;
     stdout.write(`${label}: `);
@@ -408,6 +410,7 @@ class Runtime {
     };
   }
 
+  /** Parse and execute one original computer-request session. */
   private async commandComputer(): Promise<void> {
     while (true) {
       const type = (await this.prompt("Request")).toLowerCase();
@@ -464,6 +467,7 @@ class Runtime {
     }
   }
 
+  /** Bind the original command table to the integrated game operations. */
   private async actions() {
     return {
       abandon: () =>
@@ -571,6 +575,7 @@ class Runtime {
     this.state.Ship.ship = ENTERPRISE;
   }
 
+  /** Run the startup banner, repeated setup/play loops, and another-game prompt. */
   async run(): Promise<void> {
     let fast = false;
     for (const argument of process.argv.slice(2)) {
@@ -687,6 +692,7 @@ class Runtime {
   }
 }
 
+/** Start the package's Node terminal entry point. */
 export async function main(): Promise<void> {
   await new Runtime().run();
 }

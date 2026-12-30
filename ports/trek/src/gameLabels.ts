@@ -19,12 +19,14 @@ export const SKILL_LABELS = [
   ["i", "mpossible"],
 ] as const;
 
+/** Combine the original abbreviated and suffix portions into a display name. */
 export function lengthLabel(value: number): string {
   const index = value > 2 ? 2 : value - 1;
   const label = LENGTH_LABELS[index];
   return label ? `${label[0]}${label[1]}` : "";
 }
 
+/** Resolve a skill number to its original novice-to-impossible label. */
 export function skillLabel(value: number): string {
   const label = SKILL_LABELS[value - 1];
   return label ? `${label[0]}${label[1]}` : "";

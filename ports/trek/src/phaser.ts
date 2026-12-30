@@ -44,6 +44,10 @@ function cTrunc(value: number): number {
   return Math.trunc(value);
 }
 
+/**
+ * Allocate units across distance-sorted Klingons, first satisfying rounded
+ * target requirements and then redistributing any remaining energy.
+ */
 function automaticBanks(
   state: GameState,
   totalUnits: number,
