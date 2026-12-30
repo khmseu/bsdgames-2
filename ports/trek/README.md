@@ -1,0 +1,48 @@
+# BSD trek TypeScript port
+
+This package is the initial TypeScript/Node.js port of the `trek` game from
+the repository's Debian source for bsdgames 2.17. The source remains available
+at `../../debian-source/bsdgames-2.17/trek`.
+
+The port preserves the original game state names and values in
+[`src/trek.ts`](src/trek.ts), keeps C integer-style calculations in focused
+modules, and injects terminal and game operations where the original code used
+global functions. This keeps the first ported routines deterministic and
+testable without changing their behavior.
+
+## Current status
+
+This is a foundation release, not yet a complete playable game. The following
+original units are ported:
+
+- `trek.h` — constants, state structures, devices, and system names
+- `ranf.c` — random range and fractional helpers
+- `autover.c` — automatic supernova override
+
+The remaining source units and their dependency order are tracked in
+[`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
+after the command loop and terminal reader are ported.
+
+## Development
+
+Requires Node.js 24 or newer.
+
+```sh
+npm install
+npm test
+npm run build
+```
+
+## Documentation
+
+The original documentation is retained verbatim under `docs/`:
+
+- `trek.6`: command reference
+- `trek.me`: complete historical game manual
+- `read_me.nr`: original setup and maintainer notes
+
+## License and attribution
+
+The trek code and documentation are derived from the Berkeley `trek`
+implementation by Eric Allman and contributors. Copyright and BSD-3-Clause
+terms are retained in ported files and in [`LICENSE`](LICENSE).
