@@ -6,8 +6,14 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
     "rootDir": ".",
     "outDir": "dist-server"
   },
-  "include": ["server/**/*.ts", "test/**/*.ts"]
+  "include": [
+    "server/**/*.ts",
+    "test/**/*.ts"
+  ]
 }

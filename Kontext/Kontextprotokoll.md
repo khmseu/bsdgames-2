@@ -123,3 +123,14 @@ Sicht steht im [Wissensstand](./Wissensstand.md).
 - Pruefung: Keine Diagnose mehr am Vue-Element; drei Webtests erfolgreich.
   In einer separaten Browsersitzung fokussierte Tab das befuellte Log und Home
   scrollte zum Anfang. Die bestehende Spielsitzung blieb unangetastet.
+
+### KP-008 - Node-Typen im Trek-Port
+
+- Dokumentiert und Ereignisdatum: 2026-12-30; Quelle SRC-004.
+- Nutzerangabe: Die `process`-Typdiagnose in `main.ts` soll behoben werden.
+- Belegt: `@types/node` war bereits als Entwicklungsabhaengigkeit vorhanden;
+  die Trek-TypeScript-Konfiguration enthielt keine explizite `types`-Angabe.
+- Umsetzung: Die Trek-Konfiguration enthaelt nun `types: ["node"]`.
+- Pruefung: Die Node- und `process`-Diagnosen im Editor verschwanden; andere
+  unabhaengige Analysehinweise bleiben bestehen. Alle 128 CLI-Tests und drei
+  Webtests bestanden.

@@ -78,6 +78,10 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
 - Am 2026-12-30: Die `tabindex`-Warnung am Log wurde behoben; ein befuelltes
   Log bleibt per Tastatur fokussierbar und scrollbar. Webtests und eine
   Browserpruefung mit Tab und Home erfolgreich (KP-007).
+- Am 2026-12-30: Die Trek-TypeScript-Konfiguration bindet die bereits
+  vorhandenen Node-Typen explizit ein; die `process`- und Node-Import-Diagnosen
+  in `main.ts` sind verschwunden. 128 CLI- und drei Webtests erfolgreich
+  (KP-008); andere unabhaengige Analysehinweise bleiben bestehen.
 
 ## Naechste Schritte
 
