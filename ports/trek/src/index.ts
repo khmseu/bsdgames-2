@@ -17,6 +17,7 @@ export { dumpme } from "./dumpme.js";
 export type { DumpDependencies } from "./dumpme.js";
 export { getcodi } from "./getcodi.js";
 export type { CourseDistance, CourseDistanceInput } from "./getcodi.js";
+export { lengthLabel, LENGTH_LABELS, skillLabel, SKILL_LABELS } from "./gameLabels.js";
 export { impulse } from "./impulse.js";
 export type { ImpulseDependencies } from "./impulse.js";
 export { compkldist } from "./compkl.js";
@@ -34,6 +35,8 @@ export type { KlingonMoveDependencies } from "./klmove.js";
 export { killb, killd, killk, kills } from "./kill.js";
 export type { KillDependencies } from "./kill.js";
 export { lrscan } from "./lrscan.js";
+export { lose, LOSS_MESSAGES } from "./lose.js";
+export type { LoseDependencies } from "./lose.js";
 export { MathRandom } from "./ranf.js";
 export type { Random } from "./ranf.js";
 export { move } from "./move.js";
@@ -44,6 +47,7 @@ export { ram } from "./ram.js";
 export type { RamDependencies } from "./ram.js";
 export { rest } from "./rest.js";
 export type { RestDependencies } from "./rest.js";
+export { score } from "./score.js";
 export {
   reschedule,
   schedule,
@@ -65,4 +69,6 @@ export type { TorpedoDependencies, TorpedoRequest } from "./torped.js";
 export { visual } from "./visual.js";
 export { captureTimeSnapshot, warp } from "./warp.js";
 export type { WarpDependencies } from "./warp.js";
+export { win } from "./win.js";
+export type { WinDependencies } from "./win.js";
 export * from "./trek.js";
