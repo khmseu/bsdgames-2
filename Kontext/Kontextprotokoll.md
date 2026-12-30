@@ -64,3 +64,11 @@ Sicht steht im [Wissensstand](./Wissensstand.md).
   alle 128 vorhandenen CLI-Tests erfolgreich. Keine visuelle Browserpruefung.
 - Offen: Konkrete visuelle Gestaltung und weitere UI-Funktionen wurden nicht
   vorgegeben.
+
+### KP-004 - Browserpruefung in VS Code
+
+- Dokumentiert und Ereignisdatum: 2026-12-30; Quelle SRC-003; Bezug: REQ-004.
+- Nutzerangabe: Fuer den Test soll der interne VS-Code-Browser verwendet
+  werden.
+- Belegt: In dieser Sitzung steht kein Werkzeug zur Steuerung dieses Browsers
+  zur Verfuegung. Die visuelle Pruefung bleibt daher offen.

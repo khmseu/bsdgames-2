@@ -29,6 +29,7 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
 | REQ-001 | Benutzerweite Copilot-Konfiguration im Container bereitstellen. | Nutzerangabe, aktuelle Unterhaltung; KP-001 |
 | REQ-002 | Pandoc im Dev Container bereitstellen. | Nutzerangabe, aktuelle Unterhaltung; KP-002 |
 | REQ-003 | Eine Vue/TypeScript/Node-Oberflaeche fuer den bestehenden TypeScript/Node-Trek-Port bereitstellen; bestehende Quellen moeglichst wenig aendern und das Spielverhalten erhalten. | Nutzerangabe, Sitzung bfb23a22-c46c-49ec-b0ff-b114b3eb954e; KP-003 |
+| REQ-004 | Fuer den Oberflaechentest den internen VS-Code-Browser verwenden. | Nutzerangabe, Sitzung bfb23a22-c46c-49ec-b0ff-b114b3eb954e; KP-004 |
 | DEC-001 | Anweisungen, Agents und Skills selektiv schreibgeschuetzt einbinden. | Umsetzung; KP-001 |
 
 ## Offene Fragen und Risiken
@@ -39,6 +40,8 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
 - Das Trek-Web-UI ist nur fuer vertrauenswuerdige lokale Benutzer gedacht und
   unterstuetzt jeweils eine Sitzung; Tab-Schliessen oder Neuladen beendet sie.
 - Die Darstellung wurde nicht in einem Browser visuell geprueft.
+- Fuer den gewuenschten internen VS-Code-Browser ist in dieser Sitzung kein
+  Browser-Steuerungswerkzeug verfuegbar (KP-004).
 
 ## Arbeitsstand und Nachweise
 
@@ -65,7 +68,8 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
 
 ## Naechste Schritte
 
-Trek-Oberflaeche bei Gelegenheit im Browser pruefen (REQ-003, KP-003).
+Trek-Oberflaeche mit dem internen VS-Code-Browser pruefen, sobald dessen
+Steuerung verfuegbar ist (REQ-003, REQ-004, KP-004).
 
 Container neu erstellen, Pandoc und die Erkennung der benoetigten
 Copilot-Anpassungen pruefen; gegebenenfalls Q-001 mit dem Nutzer klaeren.
