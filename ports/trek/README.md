@@ -28,6 +28,8 @@ original units are ported:
 - `getcodi.c` — course and distance input validation
 - `out.c` / `check_out.c` — damaged-device announcements and docked fallback
 - `dcrept.c` — damage control reports
+- `setwarp.c` — validated warp-factor control
+- `shield.c` — shield and cloaking-device control
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added

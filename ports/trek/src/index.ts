@@ -23,5 +23,8 @@ export {
   xsched,
 } from "./schedule.js";
 export type { ScheduleDependencies, ScheduleTrace } from "./schedule.js";
+export { setwarp } from "./setwarp.js";
+export { shield } from "./shield.js";
+export type { ShieldDependencies } from "./shield.js";
 export { systemname } from "./systemname.js";
 export * from "./trek.js";
