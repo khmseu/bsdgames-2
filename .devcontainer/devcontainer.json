@@ -4,7 +4,11 @@
     "dockerfile": "Dockerfile"
   },
   "mounts": [
-    "source=${localEnv:HOME}/.gitconfig,target=/home/node/.host-gitconfig,type=bind,readonly"
+    "source=${localEnv:HOME}/.gitconfig,target=/home/node/.host-gitconfig,type=bind,readonly",
+    "source=${localEnv:HOME}/.copilot/copilot-instructions.md,target=/home/node/.copilot/copilot-instructions.md,type=bind,readonly",
+    "source=${localEnv:HOME}/.copilot/instructions,target=/home/node/.copilot/instructions,type=bind,readonly",
+    "source=${localEnv:HOME}/.copilot/agents,target=/home/node/.copilot/agents,type=bind,readonly",
+    "source=${localEnv:HOME}/.copilot/skills,target=/home/node/.copilot/skills,type=bind,readonly"
   ],
   "remoteUser": "node",
   "customizations": {

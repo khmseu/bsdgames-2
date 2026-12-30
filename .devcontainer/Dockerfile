@@ -15,12 +15,14 @@ RUN apt-get update \
         git \
         lintian \
         openssh-client \
+        pandoc \
         patch \
         pkg-config \
         quilt \
         sudo \
     && rm -rf /var/lib/apt/lists/* \
     && install -d -m 0700 -o node -g node /home/node/.ssh \
+    && install -d -m 0755 -o node -g node /home/node/.copilot \
     && git config --file /home/node/.gitconfig --add include.path /home/node/.host-gitconfig \
     && chown node:node /home/node/.gitconfig \
     && echo "node ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/node \
