@@ -10,8 +10,11 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "Vue.volar",
-        "dbaeumer.vscode-eslint"
+        "christian-kohler.npm-intellisense",
+        "dbaeumer.vscode-eslint",
+        "ms-azuretools.vscode-containers",
+        "pflannery.vscode-versionlens",
+        "Vue.volar"
       ]
     }
   },

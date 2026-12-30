@@ -4,5 +4,13 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {},
+	"extensions": {
+		"recommendations": [
+			"ms-azuretools.vscode-containers",
+			"christian-kohler.npm-intellisense",
+			"vue.volar",
+			"pflannery.vscode-versionlens"
+		]
+	}
 }
