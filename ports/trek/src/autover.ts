@@ -17,7 +17,8 @@ export interface AutomaticOverrideDependencies {
 /**
  * Escape from a supernova quadrant after `checkcond` calls for an automatic
  * override.  It selects warp greater than 6, limits travel to sqrt(2)
- * quadrants, and deliberately leaves that higher warp factor active.
+ * quadrants, and deliberately leaves that higher warp factor active. The
+ * caller must reset warp after the escape; the override does not restore it.
  */
 export function autover(
   state: GameState,

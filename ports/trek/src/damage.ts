@@ -20,6 +20,8 @@ export interface DamageDependencies {
 /**
  * Add repair time to a device.  Damage is measured in stardates; docked ships
  * repair faster, and repeated damage extends the existing repair event.
+ * Repairs are scheduled at absolute dates, so docking and undocking must
+ * reschedule every outstanding repair.
  */
 export function damage(
   state: GameState,

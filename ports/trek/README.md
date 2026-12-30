@@ -78,3 +78,13 @@ The original documentation is retained verbatim under `docs/`:
 The trek code and documentation are derived from the Berkeley `trek`
 implementation by Eric Allman and contributors. Copyright and BSD-3-Clause
 terms are retained in ported files and in [`LICENSE`](LICENSE).
+
+The original C implementation credits Eric P. Allman, with assistance from
+Jeff Poskanzer and Pete Rubinstein; it also acknowledges the many early
+Berkeley players and suggestions from Nick Whyte. The game drew on the DEC
+FORTRASH/FTN Star Trek line through Kay R. Fisher and Mike Mayfield, the
+Lawrence Berkeley Laboratory version maintained by Andy Davidson and based on
+work by David Matuszek and Paul Reynolds, and the Battelle version by Joe
+Miller and Ross Pavlac. Allman's source also requests that bug fixes and
+enhancements be reported to maintainers so the game can remain an ongoing
+collective project.

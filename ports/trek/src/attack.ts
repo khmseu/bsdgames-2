@@ -39,7 +39,9 @@ function selectDamagedDevice(state: GameState, random: Random): number {
  * Perform a Klingon attack when the move is not free, the quadrant is active,
  * and the cloak is effective.  Klingons move before and after firing.  Hits
  * damage shields and ship energy, can critically damage devices, and may cause
- * crew casualties.
+ * crew casualties. A cloak just raised does not become effective until the
+ * move consumes time. Exposed devices are selected more often for critical
+ * damage, while the selected device's damage factor controls repair duration.
  */
 export function attack(
   state: GameState,

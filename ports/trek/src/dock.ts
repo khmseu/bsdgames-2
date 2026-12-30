@@ -47,6 +47,7 @@ function adjacentToBase(state: GameState): boolean {
 /**
  * Dock only beside a starbase.  Replenish resources, disembark captives, drop
  * defenses, reset navigation, deliver radio messages, and shorten repairs.
+ * Captives affect the score at this transfer time, not when originally taken.
  */
 export function dock(
   state: GameState,
@@ -91,7 +92,7 @@ export function dock(
   }
 }
 
-/** Leave a starbase and reschedule device repairs for normal speed. */
+/** Leave a starbase and reverse the docked repair-time acceleration. */
 export function undock(
   state: GameState,
   write: (text: string) => void,

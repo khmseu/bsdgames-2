@@ -13,7 +13,8 @@ import {
 
 /**
  * Report pending device repair times, converting the remaining date into both
- * in-flight and docked repair estimates.
+ * in-flight and docked repair estimates. The source remains the E_FIXDV event
+ * list; docked and in-flight factors are reciprocals so exactly one is 1.0.
  */
 export function dcrept(state: GameState, write: (text: string) => void): void {
   const m1 =

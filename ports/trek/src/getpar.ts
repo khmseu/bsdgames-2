@@ -58,6 +58,10 @@ export function getynpar(input: string): boolean | undefined {
 }
 
 /** Split a command line at the original whitespace/semicolon delimiters. */
+/**
+ * Tokenize the original whitespace/semicolon parameter delimiters. Command
+ * parsers may therefore consume later parameters without rescanning raw input.
+ */
 export function splitParameters(line: string): string[] {
   return line.trim().split(/[\s;]+/).filter(Boolean);
 }

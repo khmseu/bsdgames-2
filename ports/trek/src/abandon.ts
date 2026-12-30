@@ -36,7 +36,10 @@ export interface AbandonDependencies {
  * Abandon Enterprise to the shuttlecraft, beam the crew to a present system
  * when possible, and seek prisoner exchange at a surviving starbase.  A
  * successful exchange outfits the Fairie Queene, removes old repair events,
- * redistributes damage probabilities, and restarts beside a base.
+ * redistributes damage probabilities, and restarts beside a base. The Faire
+ * Queene cannot itself be abandoned, and a damaged shuttle or absent base
+ * leaves the captain captured. Crew stranded in space is counted as ordinary
+ * loss, though the original designer noted it ought to count more heavily.
  */
 export function abandon(
   state: GameState,

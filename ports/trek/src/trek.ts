@@ -174,7 +174,20 @@ export const DEVICES = [
   { name: "*ERR 15*", person: "Nobody" },
 ] as const;
 
-/** Galaxy-chart state for one quadrant and its system/distress encoding. */
+/**
+ * Galaxy-chart state for one quadrant.
+ *
+ * Most global mutable game state lives in this module. The Node entry point
+ * provides runtime dependencies, while every file retains its own local
+ * helpers. In the original C version, initialized globals lived separately
+ * and file-layout order was serialization-sensitive.
+ *
+ * `qsystemname` indexes SYSTEM_NAMES. A value with Q_DISTRESSED set instead
+ * uses its low Q_SYSTEM bits as an Event index whose `systemname` is the real
+ * name. A zero means no live system. `scanned` is the starchart entry: 0..999
+ * are displayed directly, -1 means unknown, 1000 means supernova, and 1001 is
+ * the special starbase-known/other-unknown value.
+ */
 export interface Quadrant {
   bases: number;
   klings: number;
@@ -184,7 +197,12 @@ export interface Quadrant {
   qsystemname: number;
 }
 
-/** One scheduled or hidden event in the dynamic event list. */
+/**
+ * One pending event. `systemname` follows the one-based SYSTEM_NAMES index
+ * convention. `evcode` stores an E_EVENT base code plus optional E_HIDDEN and
+ * E_GHOST flags; zero is unallocated. A distress event's `systemname` remains
+ * the reported system even when the quadrant points back to the event slot.
+ */
 export interface TrekEvent {
   x: number;
   y: number;
@@ -310,6 +328,10 @@ export interface CurrentState {
   time: number;
   resource: number;
   distressed: number;
+  /**
+   * The latest scheduled event for each event type, or null when none is
+   * scheduled. Event code consumers must not assume every entry is live.
+   */
   eventptr: Array<TrekEvent | null>;
   base: Coordinate[];
 }

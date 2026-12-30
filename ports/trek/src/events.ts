@@ -154,7 +154,10 @@ function processRepair(
 /**
  * Advance stardate and Federation resources, processing every event crossed
  * by the elapsed interval.  It consumes/regenerates energy and life support
- * after event resolution, and handles rest attacks and cancellation.
+ * after event resolution, and handles rest attacks and cancellation. This is
+ * the central simulation clock: Klingon population drives resource burn,
+ * each trap is processed at its absolute date, and no later event is handled
+ * before the earlier state transition is complete.
  */
 export function events(
   state: GameState,

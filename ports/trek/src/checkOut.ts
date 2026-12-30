@@ -10,7 +10,9 @@ import { DEVICES, DOCKED, type GameState } from "./trek.js";
 
 /**
  * Report a damaged device.  It is unavailable unless the ship is docked, in
- * which case the corresponding starbase equipment can be used.
+ * which case the corresponding starbase equipment can be used. The return
+ * value is false for a usable device (working or docked fallback) and true
+ * only when the device is really unavailable.
  */
 export function checkOut(
   state: GameState,

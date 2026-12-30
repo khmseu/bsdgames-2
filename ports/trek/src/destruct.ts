@@ -19,6 +19,8 @@ export interface DestructDependencies {
 /**
  * Run the password-protected self-destruct sequence.  The blast can destroy
  * nearby Klingons, so a captain may still win by taking the final one.
+ * Otherwise the sequence ends as an intentional loss after charging all crew
+ * deaths and setting the killed flag.
  */
 export function destruct(
   state: GameState,

@@ -208,10 +208,18 @@ export function phaser(
     for (let index = 0; index < state.Etc.nkling; index++) {
       if (bank.units <= 0) break;
       const klingon = state.Etc.klingon[index]!;
-      // Hit = OMEGA * ((spread + ALPHA) * (random + BETA))
-      //       / (distance^2 + EPSILON) * (cos(delta * spread) + GAMMA)
-      //       * bank units.  The distance and angle factors deliberately
-      // crudely approximate the original weapon effectiveness model.
+      /*
+       * Hit = OMEGA * ((spread + ALPHA) * (random + BETA))
+       *       / (distance^2 + EPSILON)
+       *       * (cos(delta * spread) + GAMMA)
+       *       * bank units.
+       *
+       * ALPHA scales spread, BETA scales the 0..1 random fraction, GAMMA is
+       * the coarse angle crud factor, EPSILON is the squared-distance floor,
+       * and OMEGA normalizes the model. The factors before the cosine are
+       * intended to stay at or below one; cosine itself is never greater than
+       * one.
+       */
       let distanceFactor =
         (BETA + dependencies.random.franf()) *
         (ALPHA + bank.spread) *

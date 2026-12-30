@@ -68,8 +68,12 @@ function printCalculation(
 }
 
 /**
- * On-board computer requests: chart, trajectory, course/move, score, phaser
- * effectiveness, warp/impulse costs, and the visible distress list.
+ * On-board computer requests:
+ * - chart: all sectors ever scanned, with `.1.` for a base-only record
+ * - trajectory: course and distance to each visible Klingon
+ * - course/move: calculate from the current position, optionally move
+ * - score, phaser effectiveness, and warp/impulse costs
+ * - distresslist: visible starbase and starsystem distress events
  */
 export function computer(
   state: GameState,
