@@ -23,6 +23,8 @@ export { klmove } from "./klmove.js";
 export type { KlingonMoveDependencies } from "./klmove.js";
 export { MathRandom } from "./ranf.js";
 export type { Random } from "./ranf.js";
+export { move } from "./move.js";
+export type { MoveDependencies } from "./move.js";
 export { ram } from "./ram.js";
 export type { RamDependencies } from "./ram.js";
 export { rest } from "./rest.js";
