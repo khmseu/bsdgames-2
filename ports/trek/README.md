@@ -30,6 +30,8 @@ original units are ported:
 - `dcrept.c` — damage control reports
 - `setwarp.c` — validated warp-factor control
 - `shield.c` — shield and cloaking-device control
+- `dock.c` — starbase docking, replenishment, and undocking
+- `rest.c` — repair/rest timing and tractor-beam boundaries
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
