@@ -164,6 +164,19 @@ Sicht steht im [Wissensstand](./Wissensstand.md).
 - Pruefung: 129 CLI-Tests und drei Webtests erfolgreich. Der Web-Integrationstest
   startet mit `short` und `novice` und sendet `shield up`.
 
+### KP-012 - Linke Berichtsspalte
+
+- Dokumentiert und Ereignisdatum: 2026-12-30; Quelle SRC-004.
+- Nutzerangabe: Eine linke Seitenleiste soll Sensor- und Schiffsberichte in
+  getrennten Tab-Gruppen anzeigen; Statuswörter erhalten passende Hintergründe.
+- Umsetzung: Vue-Oberfläche nutzt echte CLI-Ausgaben fuer Sektorscan,
+  Computerkarte, Status, Schaden und Bedrängnisse. Die Desktopansicht stellt
+  die Spalte links neben der Konsole dar; auf schmalen Ansichten wird sie
+  darüber gestapelt.
+- Pruefung: Fünf Webtests bestanden. Browserprüfung zeigte alle fünf
+  Berichtsdaten, GREEN-Hervorhebung, keine horizontale Ueberlaufbreite auf
+  schmalem Viewport und eine funktionsfähige Tab-Navigation.
+
 ### KP-011 - Fragezeichen in wortkodierten Prompts
 
 - Dokumentiert und Ereignisdatum: 2026-12-30; Quelle SRC-004.

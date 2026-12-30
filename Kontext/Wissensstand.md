@@ -92,6 +92,10 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
 - Wortkodierte Eingaben in Yes/No-, Phaser-, Computer-, Setup- und Schild-Prompts
   akzeptieren `?`, zeigen die gueltigen Optionen und fragen erneut. Numerische
   Prompts fuer Kurs, Entfernung und Warp bleiben numerisch (KP-011).
+- Die Vue-Oberflaeche hat eine linke Berichtsspalte mit zwei Sensor-Tabs
+  (`Sektorscan`, `Computerkarte`) und drei Schiffs-Tabs (`Status`, `Schaden`,
+  `Bedrängnisse`). Berichte werden aus echten CLI-Ausgaben aktualisiert und
+  Statusfarben werden im Hauptlog und Status-Panel hervorgehoben (KP-012).
 
 ## Naechste Schritte
 

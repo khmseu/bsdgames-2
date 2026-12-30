@@ -154,9 +154,20 @@ h1 em {
 }
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
+  grid-template-columns: 310px minmax(0, 1fr);
   gap: 18px;
   padding-bottom: 55px;
+}
+.console {
+  grid-column: 2;
+  grid-row: 1;
+}
+.sidebar {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  align-content: start;
+  gap: 18px;
 }
 .panel {
   border: 1px solid #30414a;
@@ -261,10 +272,81 @@ input:focus-visible,
 .reconnect {
   padding: 15px 24px;
 }
-.sidebar {
+
+.report-panel {
+  min-width: 0;
+}
+.report-tabs {
   display: grid;
-  align-content: start;
-  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #30414a;
+}
+.report-tabs-three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.report-tabs button {
+  min-height: 42px;
+  border: 0;
+  border-right: 1px solid #30414a;
+  background: #0e1a22;
+  color: #81989b;
+  font:
+    9px "DM Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.report-tabs button:last-child {
+  border-right: 0;
+}
+.report-tabs button.active {
+  background: #20343b;
+  color: #e0eee2;
+  box-shadow: inset 0 -2px #d9b477;
+}
+.report-tabs button:focus-visible {
+  outline: 2px solid #e6c691;
+  outline-offset: -3px;
+}
+.report-body {
+  height: 250px;
+  overflow: auto;
+  padding: 16px;
+  background: #0c1921;
+  scrollbar-color: #3b5055 transparent;
+}
+.report-body pre {
+  font-size: 11px;
+  line-height: 1.55;
+}
+.status-word {
+  display: inline;
+  border-radius: 2px;
+  padding: 1px 5px;
+  font-weight: 700;
+  color: #09131c;
+}
+.status-green {
+  background: #78c89a;
+}
+.status-yellow {
+  background: #e8c66d;
+}
+.status-red {
+  background: #d66d63;
+  color: #09131c;
+}
+.status-docked {
+  background: #78a8c8;
+}
+.compact-action-list {
+  max-height: 180px;
+  overflow: auto;
+  padding-top: 6px;
+  border-top: 1px solid #30414a;
+}
+.compact-action-list button {
+  padding: 9px 8px;
 }
 .panel-description {
   margin: 18px 22px 10px;
@@ -349,7 +431,13 @@ footer b {
   .workspace {
     grid-template-columns: 1fr;
   }
+  .console {
+    grid-column: 1;
+    grid-row: 2;
+  }
   .sidebar {
+    grid-column: 1;
+    grid-row: 1;
     grid-template-columns: 1fr 1fr;
   }
   .intro-index {
@@ -369,6 +457,9 @@ footer b {
   }
   .sidebar {
     grid-template-columns: 1fr;
+  }
+  .report-body {
+    height: 300px;
   }
   .live {
     font-size: 0;
