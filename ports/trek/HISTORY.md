@@ -69,7 +69,7 @@ the C comment delimiters and leading `**`.
 		provided that all reference to the authors are maintained.
 
 
-**********************************************************************
+********************************************************************
 
   NOTES TO THE MAINTAINER:
 
@@ -100,5 +100,5 @@ the C comment delimiters and leading `**`.
 	which I inevitably was.  If you want the code for all of this
 	stuff, it is also available through me.
 
-***********************************************************************
+*********************************************************************
 ```
