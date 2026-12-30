@@ -43,6 +43,7 @@ original units are ported:
 - `visual.c` — visual sector scanning
 - `torped.c` — photon torpedo targeting, bursts, and misfires
 - `phaser.c` — manual and automatic phaser-bank firing
+- `kill.c` — destruction accounting and distress-call invalidation
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added

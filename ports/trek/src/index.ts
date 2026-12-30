@@ -25,6 +25,8 @@ export { initquad, sector } from "./initquad.js";
 export type { InitQuadrantDependencies } from "./initquad.js";
 export { klmove } from "./klmove.js";
 export type { KlingonMoveDependencies } from "./klmove.js";
+export { killb, killd, killk, kills } from "./kill.js";
+export type { KillDependencies } from "./kill.js";
 export { lrscan } from "./lrscan.js";
 export { MathRandom } from "./ranf.js";
 export type { Random } from "./ranf.js";
