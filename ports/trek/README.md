@@ -34,6 +34,8 @@ original units are ported:
 - `rest.c` — repair/rest timing and tractor-beam boundaries
 - `klmove.c` — Klingon movement, obstacle avoidance, and quadrant escape
 - `attack.c` — Klingon movement, attacks, critical damage, and casualties
+- `ram.c` — collisions with Klingons, bases, and stars
+- `dumpme.c` — black-hole and negative-barrier displacement
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added

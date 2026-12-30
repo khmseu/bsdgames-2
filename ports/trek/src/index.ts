@@ -7,6 +7,8 @@ export { damage } from "./damage.js";
 export type { DamageDependencies } from "./damage.js";
 export { dock, undock } from "./dock.js";
 export type { DockDependencies } from "./dock.js";
+export { dumpme } from "./dumpme.js";
+export type { DumpDependencies } from "./dumpme.js";
 export { getcodi } from "./getcodi.js";
 export type { CourseDistance, CourseDistanceInput } from "./getcodi.js";
 export { compkldist } from "./compkl.js";
@@ -21,6 +23,8 @@ export { klmove } from "./klmove.js";
 export type { KlingonMoveDependencies } from "./klmove.js";
 export { MathRandom } from "./ranf.js";
 export type { Random } from "./ranf.js";
+export { ram } from "./ram.js";
+export type { RamDependencies } from "./ram.js";
 export { rest } from "./rest.js";
 export type { RestDependencies } from "./rest.js";
 export {
