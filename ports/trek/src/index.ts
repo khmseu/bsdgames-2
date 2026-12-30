@@ -1,5 +1,7 @@
 export { autover } from "./autover.js";
 export type { AutomaticOverrideDependencies } from "./autover.js";
+export { attack } from "./attack.js";
+export type { AttackDependencies } from "./attack.js";
 export { damaged } from "./damaged.js";
 export { damage } from "./damage.js";
 export type { DamageDependencies } from "./damage.js";

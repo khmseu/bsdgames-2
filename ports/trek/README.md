@@ -33,6 +33,7 @@ original units are ported:
 - `dock.c` — starbase docking, replenishment, and undocking
 - `rest.c` — repair/rest timing and tractor-beam boundaries
 - `klmove.c` — Klingon movement, obstacle avoidance, and quadrant escape
+- `attack.c` — Klingon movement, attacks, critical damage, and casualties
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
