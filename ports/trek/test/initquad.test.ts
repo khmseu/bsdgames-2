@@ -84,7 +84,7 @@ test("initquad populates every original object type and raises condition red", (
   assert.equal(state.Ship.cond, RED);
   assert.deepEqual(output, ["Condition RED\n"]);
   assert.deepEqual(shieldCalls, [1]);
-  assert.equal(state.Move.newquad, true);
+  assert.equal(state.Move.newquad, 1);
   assert.equal(state.Sect[0]![0], ENTERPRISE);
   assert.equal(state.Etc.klingon.slice(0, 2).every(({ power }) => power === 250), true);
   const all = state.Sect.flat();
@@ -109,5 +109,5 @@ test("initquad leaves a supernova quadrant untouched", () => {
   });
 
   assert.equal(state.Sect[1]![1], STAR);
-  assert.equal(state.Move.newquad, false);
+  assert.equal(state.Move.newquad, 0);
 });

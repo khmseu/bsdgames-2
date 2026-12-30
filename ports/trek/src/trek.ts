@@ -235,7 +235,7 @@ export interface MoveState {
   free: boolean;
   endgame: boolean;
   shldchg: boolean;
-  newquad: boolean;
+  newquad: number;
   resting: boolean;
   time: number;
 }
@@ -383,7 +383,7 @@ export function createGameState(): GameState {
       free: false,
       endgame: false,
       shldchg: false,
-      newquad: false,
+      newquad: 0,
       resting: false,
       time: 0,
     },

@@ -102,5 +102,5 @@ export function initquad(
     state.Sect[position.x]![position.y] = STAR;
   }
 
-  state.Move.newquad = true;
+  state.Move.newquad = 1;
 }

@@ -15,6 +15,8 @@ export { dcrept } from "./dcrept.js";
 export { out } from "./out.js";
 export { initquad, sector } from "./initquad.js";
 export type { InitQuadrantDependencies } from "./initquad.js";
+export { klmove } from "./klmove.js";
+export type { KlingonMoveDependencies } from "./klmove.js";
 export { MathRandom } from "./ranf.js";
 export type { Random } from "./ranf.js";
 export { rest } from "./rest.js";
