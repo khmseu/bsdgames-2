@@ -50,6 +50,8 @@ export type { RamDependencies } from "./ram.js";
 export { rest } from "./rest.js";
 export type { RestDependencies } from "./rest.js";
 export { score } from "./score.js";
+export { setup } from "./setup.js";
+export type { SetupDependencies, SetupOptions } from "./setup.js";
 export {
   reschedule,
   schedule,
