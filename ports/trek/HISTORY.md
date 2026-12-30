@@ -1,84 +1,104 @@
 # Trek history
 
-The following historical note is retained from the original `trek/main.c`.
-It is attribution and maintainer commentary, not a statement about the
-TypeScript implementation.
+## Historical note from `main.c`
+
+This is a historical note from the original C implementation. Markdown is used
+to retain it as a document; the text itself is reproduced verbatim, apart from
+the C comment delimiters and leading `**`.
 
 ```text
- ####  #####    #    ####          #####  ####   #####  #   #
-#        #     # #   #   #           #    #   #  #      #  #
- ###     #    #####  ####            #    ####   ###    ###
-    #    #    #   #  #  #            #    #  #   #      #  #
-####     #    #   #  #   #           #    #   #  #####  #   #
+	 ####  #####    #    ####          #####  ####   #####  #   #
+	#        #     # #   #   #           #    #   #  #      #  #
+	 ###     #    #####  ####            #    ####   ###    ###
+	    #    #    #   #  #  #            #    #  #   #      #  #
+	####     #    #   #  #   #           #    #   #  #####  #   #
+
+	C version by Eric P. Allman 5/76 (U.C. Berkeley) with help
+		from Jeff Poskanzer and Pete Rubinstein.
+
+	I also want to thank everyone here at Berkeley who
+	where crazy enough to play the undebugged game.  I want to
+	particularly thank Nick Whyte, who made considerable
+	suggestions regarding the content of the game.  Why, I'll
+	never forget the time he suggested the name for the
+	"capture" command.
+
+	Please send comments, questions, and suggestions about this
+		game to:
+			Eric P. Allman
+			Project INGRES
+			Electronics Research Laboratory
+			Cory Hall
+			University of California
+			Berkeley, California  94720
+
+	If you make ANY changes in the game, I sure would like to
+	know about them.  It is sort of an ongoing project for me,
+	and I very much want to put in any bug fixes and improvements
+	that you might come up with.
+
+	FORTRASH version by Kay R. Fisher (DEC) "and countless others".
+	That was adapted from the "original BASIC program" (ha!) by
+		Mike Mayfield (Centerline Engineering).
+
+	Additional inspiration taken from FORTRAN version by
+		David Matuszek and Paul Reynolds which runs on the CDC
+		7600 at Lawrence Berkeley Lab, maintained there by
+		Andy Davidson.  This version is also available at LLL
+		and at LMSC.  In all fairness, this version was the
+		major inspiration for this version of the game (trans-
+		lation:  I ripped off a whole lot of code).
+
+	Minor other input from the "Battelle Version 7A" by Joe Miller
+		(Graphics Systems Group, Battelle-Columbus Labs) and
+		Ross Pavlac (Systems Programmer, Battelle Memorial
+		Institute).  That version was written in December '74
+		and extensively modified June '75.  It was adapted
+		from the FTN version by Ron Williams of CDC Sunnyvale,
+		which was adapted from the Basic version distributed
+		by DEC.  It also had "neat stuff swiped" from T. T.
+		Terry and Jim Korp (University of Texas), Hicks (Penn
+		U.), and Rick Maus (Georgia Tech).  Unfortunately, it
+		was not as readable as it could have been and so the
+		translation effort was severely hampered.  None the
+		less, I got the idea of inhabited starsystems from this
+		version.
+
+	Permission is given for use, copying, and modification of
+		all or part of this program and related documentation,
+		provided that all reference to the authors are maintained.
+
+
+**********************************************************************
+
+  NOTES TO THE MAINTAINER:
+
+	There is a compilation option xTRACE which must be set for any
+	trace information to be generated.  It is probably defined in
+	the version that you get.  It can be removed, however, if you
+	have trouble finding room in core.
+
+	Many things in trek are not as clear as they might be, but are
+	done to reduce space.  I compile with the -f and -O flags.  I
+	am constrained to running with non-separated I/D space, since
+	we don't have doubleing point hardware here; even if we did, I
+	would like trek to be available to the large number of people
+	who either have an 11/40 or do not have FP hardware.  I also
+	found it desirable to make the code run reentrant, so this
+	added even more space constraints.
+
+	I use the portable C library to do my I/O.  This is done be-
+	cause I wanted the game easily transportable to other C
+	implementations, and because I was too lazy to do the doubleing
+	point input myself.  Little did I know.  The portable C library
+	released by Bell Labs has more bugs than you would believe, so
+	I ended up rewriting the whole blessed thing.  Trek excercises
+	many of the bugs in it, as well as bugs in some of the section
+	III UNIX routines.  We have fixed them here.  One main problem
+	was a bug in alloc() that caused it to always ask for a large
+	hunk of memory, which worked fine unless you were almost out,
+	which I inevitably was.  If you want the code for all of this
+	stuff, it is also available through me.
+
+***********************************************************************
 ```
-
-C version by Eric P. Allman, May 1976, at the University of California,
-Berkeley, with help from Jeff Poskanzer and Pete Rubinstein.
-
-Allman also thanked the Berkeley players who were willing to play the
-undebugged game. He particularly thanked Nick Whyte for substantial
-suggestions about the game's content, including the name of the `capture`
-command.
-
-The original note invited comments, questions, suggestions, bug fixes, and
-improvements to be sent to:
-
-```text
-Eric P. Allman
-Project INGRES
-Electronics Research Laboratory
-Cory Hall
-University of California
-Berkeley, California 94720
-```
-
-Allman described Trek as an ongoing project and wanted to hear about any
-changes people made.
-
-The FORTRASH version was by Kay R. Fisher at DEC, with "countless others." It
-was adapted from the original BASIC program by Mike Mayfield of Centerline
-Engineering.
-
-Additional inspiration came from the FORTRAN version by David Matuszek and
-Paul Reynolds, which ran on the CDC 7600 at Lawrence Berkeley Laboratory and
-was maintained by Andy Davidson. That version was also available at LLL and
-LMSC. Allman described it as the major inspiration for this version of the
-game and said that he had "ripped off a whole lot of code."
-
-Minor input also came from the "Battelle Version 7A" by Joe Miller of
-Battelle-Columbus Laboratories and Ross Pavlac. That version was written in
-December 1974 and extensively modified in June 1975. It was adapted from the
-FTN version by Ron Williams of CDC Sunnyvale, itself adapted from the Basic
-version distributed by DEC. It included material from T. T. Terry and Jim
-Korp of the University of Texas, Hicks at the University of Pennsylvania,
-and Rick Maus of Georgia Tech. Allman noted that the version was difficult
-to read, which hampered translation, but that it supplied the idea of
-inhabited star systems.
-
-The original note gives permission to use, copy, and modify all or part of the
-program and related documentation, provided that references to the authors
-are maintained.
-
-## Notes to the maintainer
-
-The original C build used an `xTRACE` compile option to include trace
-information. It could be removed when memory was scarce.
-
-Some Trek code was intentionally difficult to read because it had been
-optimized for space. Allman compiled it for the PDP-11/40 environment with no
-separated instruction and data space and, often, without floating-point
-hardware. The code was kept available to users of the 11/40 and to systems
-without floating-point hardware, and reentrancy added another space
-constraint.
-
-The portable C library was used to make I/O transportable across C
-implementations. Allman described the Bell Labs portable C library as very
-buggy and said he had rewritten much of the library, making it smaller and
-cleaner. Trek exercised bugs in that library and in section III UNIX
-routines. One cited problem was an `alloc()` bug that could request a large
-memory block and fail badly when little memory remained. The resulting library
-was offered separately by the original author.
-
-These build and memory constraints describe the historical implementation.
-The TypeScript port keeps the gameplay intent, but uses Node.js I/O, managed
-memory, and explicit typed state instead.
