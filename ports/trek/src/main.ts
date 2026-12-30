@@ -130,7 +130,9 @@ class Runtime {
 
   private async setupLength(): Promise<number | undefined> {
     while (true) {
-      const input = (await this.prompt("What length game (1/2/4)")).toLowerCase();
+      const input = (
+        await this.prompt("What length game (1/2/4)")
+      ).toLowerCase();
       if (input === "?") {
         this.write("short medium long restart\n");
         continue;
@@ -435,8 +437,7 @@ class Runtime {
         { abbreviation: "m", full: "anual", value: "manual" as const },
         { abbreviation: "a", full: "utomatic", value: "automatic" as const },
       ])?.value;
-      if (mode === undefined)
-        this.write("invalid input; ? for valid inputs\n");
+      if (mode === undefined) this.write("invalid input; ? for valid inputs\n");
     }
     if (mode === "automatic") {
       const units = await this.integer("Units to fire");

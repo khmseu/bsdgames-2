@@ -32,6 +32,7 @@ export function stripCommandPrompt(text: string): string {
       break;
     }
   }
-  const content = promptIndex >= 0 ? lines.slice(0, promptIndex).join("\n") : text;
+  const content =
+    promptIndex >= 0 ? lines.slice(0, promptIndex).join("\n") : text;
   return content.replace(/^\n+/, "").trimEnd();
 }

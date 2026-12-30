@@ -19,7 +19,9 @@ test("statusSegments highlights named status words only", () => {
 
 test("stripCommandPrompt removes prompt lines and trailing whitespace", () => {
   assert.equal(
-    stripCommandPrompt("\nShort range sensor scan\n  stardate 2400.00\nCommand: "),
+    stripCommandPrompt(
+      "\nShort range sensor scan\n  stardate 2400.00\nCommand: ",
+    ),
     "Short range sensor scan\n  stardate 2400.00",
   );
   assert.equal(stripCommandPrompt("Request: "), "");
