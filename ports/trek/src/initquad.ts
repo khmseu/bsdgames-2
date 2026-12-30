@@ -76,7 +76,7 @@ export function initquad(
     klingon.x = position.x;
     klingon.y = position.y;
     klingon.power = state.Param.klingpwr;
-    klingon.srndreq = false;
+    klingon.srndreq = 0;
   }
   compkldist(state, true);
 

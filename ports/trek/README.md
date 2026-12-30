@@ -45,6 +45,7 @@ original units are ported:
 - `phaser.c` — manual and automatic phaser-bank firing
 - `kill.c` — destruction accounting and distress-call invalidation
 - `nova.c` / `snova.c` — nova chains and quadrant-destroying supernovas
+- `capture.c`, `abandon.c`, and `destruct.c` — surrender, ship loss, and self-destruct flows
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added

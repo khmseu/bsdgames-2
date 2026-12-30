@@ -182,7 +182,7 @@ export interface Klingon {
   power: number;
   dist: number;
   avgdist: number;
-  srndreq: boolean;
+  srndreq: number;
 }
 
 export interface Coordinate {
@@ -336,7 +336,7 @@ const klingon = (): Klingon => ({
   power: 0,
   dist: 0,
   avgdist: 0,
-  srndreq: false,
+  srndreq: 0,
 });
 
 export function createGameState(): GameState {
