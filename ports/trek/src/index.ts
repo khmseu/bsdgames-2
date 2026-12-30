@@ -27,6 +27,8 @@ export { checkcond } from "./checkcond.js";
 export type { CheckConditionDependencies } from "./checkcond.js";
 export { checkOut } from "./checkOut.js";
 export { dcrept } from "./dcrept.js";
+export { computer, kalc } from "./computer.js";
+export type { ComputerDependencies, ComputerRequest } from "./computer.js";
 export { out } from "./out.js";
 export { phaser } from "./phaser.js";
 export type { PhaserBank, PhaserDependencies, PhaserRequest } from "./phaser.js";

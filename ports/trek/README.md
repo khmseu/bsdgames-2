@@ -49,6 +49,7 @@ original units are ported:
 - `score.c`, `win.c`, and `lose.c` — scoring, promotion, and termination
 - `events.c` — timed simulation events and resource progression
 - `setup.c` — game parameters, galaxy generation, and initial sequence
+- `computer.c` — chart, trajectory, course, cost, and distress requests
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
