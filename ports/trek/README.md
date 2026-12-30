@@ -20,6 +20,8 @@ original units are ported:
 - `autover.c` — automatic supernova override
 - `systemname.c` — inhabited and distressed starsystem name lookup
 - `damaged.c` — device repair-event lookup
+- `schedule.c` — event scheduling, rescheduling, and removal
+- `damage.c` — scheduling and extending device repairs
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
