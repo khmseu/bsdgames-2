@@ -39,6 +39,7 @@ original units are ported:
 - `move.c` — warp/impulse movement, navigation, collisions, and boundaries
 - `impulse.c` — impulse power movement and warnings
 - `warp.c` — warp movement, engine damage, and time portals
+- `srscan.c` / `lrscan.c` — short- and long-range sensor commands
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
