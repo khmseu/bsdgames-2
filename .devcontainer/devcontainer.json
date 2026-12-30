@@ -18,7 +18,21 @@
         "dbaeumer.vscode-eslint",
         "ms-azuretools.vscode-containers",
         "pflannery.vscode-versionlens",
-        "Vue.volar"
+        "Vue.volar",
+        "trunk.io",
+        "ms-python.python",
+        "ms-vscode.cpptools",
+        "DavidAnson.vscode-markdownlint",
+        "github.vscode-github-actions",
+        "pranaygp.vscode-css-peek",
+        "SonarSource.sonarlint-vscode",
+        "yzane.markdown-pdf",
+        "foxundermoon.shell-format",
+        "timonwong.shellcheck",
+        "ms-vscode.vscode-chat-customizations-evaluations",
+        "darkriszty.markdown-table-prettify",
+        "smallcloud.codify",
+        "savh.json5-kit"
       ]
     }
   },
