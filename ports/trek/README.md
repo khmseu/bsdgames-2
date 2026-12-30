@@ -67,11 +67,12 @@ npm exec trek
 
 ## Documentation
 
-The original documentation is retained verbatim under `docs/`:
+The original documentation is retained under `docs/`, with Markdown conversions:
 
-- `trek.6`: command reference
-- `trek.me`: complete historical game manual
-- `read_me.nr`: original setup and maintainer notes
+- [`trek.6.md`](docs/trek.6.md): command reference
+- [`trek.md`](docs/trek.md): complete historical game manual
+- [`read-me.md`](docs/read-me.md): setup and maintainer notes
+- Original roff sources: `trek.6`, `trek.me`, and `read_me.nr`
 
 ## License and attribution
 
