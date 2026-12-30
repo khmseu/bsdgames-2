@@ -17,10 +17,18 @@ export interface DestructDependencies {
 }
 
 /**
- * Run the password-protected self-destruct sequence.  The blast can destroy
- * nearby Klingons, so a captain may still win by taking the final one.
- * Otherwise the sequence ends as an intentional loss after charging all crew
- * deaths and setting the killed flag.
+ * Self destruct sequence.
+ *
+ * The computer starts the sequence only while it is working. The captain gets
+ * a countdown and must repeat the password chosen at game setup. The blast can
+ * destroy nearby Klingons, so it is possible to win by taking the final Klingon
+ * with the ship; otherwise the sequence ends as an intentional loss after
+ * charging all crew deaths and setting the killed flag.
+ *
+ * The original final message deliberately begins with \u001a (Ctrl-Z) because
+ * the author's ADM-3 terminal used that character to clear the screen. It also
+ * includes a form-feed (\f), which cleared other terminals. The TypeScript port
+ * retains those control characters for output compatibility.
  */
 export function destruct(
   state: GameState,

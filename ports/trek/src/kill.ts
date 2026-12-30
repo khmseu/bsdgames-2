@@ -21,6 +21,13 @@ import {
   type TrekEvent,
 } from "./trek.js";
 
+/*
+ * KILL KILL KILL !!!
+ *
+ * This file handles the killing off of almost anything: Klingons, starbases,
+ * inhabited systems, and the distress calls associated with them.
+ */
+
 export interface KillDependencies {
   write(text: string): void;
   damaged(device: number): boolean;
@@ -30,9 +37,12 @@ export interface KillDependencies {
 }
 
 /**
- * Remove a destroyed Klingon, recompute mission time, and win if it was the
- * last one.  Pending event cleanup is intentionally deferred by the original
- * game.
+ * Handle a Klingon's death.
+ *
+ * Remove it from the sector and Klingon list, and update galaxy/global counts.
+ * The Klingon is deliberately not removed from the event list here; an event
+ * that later catches the dead Klingon handles its own stale entry. Mission time
+ * is then recomputed, and the game is won if this was the last Klingon.
  */
 export function killk(
   state: GameState,

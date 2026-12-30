@@ -79,6 +79,10 @@ The trek code and documentation are derived from the Berkeley `trek`
 implementation by Eric Allman and contributors. Copyright and BSD-3-Clause
 terms are retained in ported files and in [`LICENSE`](LICENSE).
 
+The full historical note from the original `main.c`, including authorship,
+predecessor versions, acknowledgements, and maintainer constraints, is retained
+in [`HISTORY.md`](HISTORY.md).
+
 The original C implementation credits Eric P. Allman, with assistance from
 Jeff Poskanzer and Pete Rubinstein; it also acknowledges the many early
 Berkeley players and suggestions from Nick Whyte. The game drew on the DEC
