@@ -26,6 +26,11 @@ export interface HelpDependencies {
   lose(reason: number): never;
 }
 
+/**
+ * Request rematerialization at the nearest starbase.  Quadrant distance
+ * determines the success chance over three attempts; each success still needs
+ * an empty adjacent sector, searched for up to five tries.
+ */
 export function help(
   state: GameState,
   dependencies: HelpDependencies,

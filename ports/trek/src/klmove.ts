@@ -85,6 +85,12 @@ function moveKlingon(
   state.Sect[nextX]![nextY] = KLINGON;
 }
 
+/**
+ * Move Klingons toward or away from the Enterprise.  The flag selects the
+ * before/after/leaving probability and distance factors.  Klingons take a
+ * bounded number of steps, detour around occupied sectors, and may escape to
+ * an adjacent quadrant.
+ */
 export function klmove(
   state: GameState,
   flag: number,

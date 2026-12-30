@@ -11,6 +11,10 @@ import {
   type GameState,
 } from "./trek.js";
 
+/**
+ * Report pending device repair times, converting the remaining date into both
+ * in-flight and docked repair estimates.
+ */
 export function dcrept(state: GameState, write: (text: string) => void): void {
   const m1 =
     state.Ship.cond === DOCKED ? 1 / state.Param.dockfac : 1;

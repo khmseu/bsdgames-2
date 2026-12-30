@@ -29,6 +29,11 @@ export interface KillDependencies {
   win(): never;
 }
 
+/**
+ * Remove a destroyed Klingon, recompute mission time, and win if it was the
+ * last one.  Pending event cleanup is intentionally deferred by the original
+ * game.
+ */
 export function killk(
   state: GameState,
   x: number,
@@ -57,6 +62,7 @@ export function killk(
   state.Now.time = state.Now.resource / state.Now.klings;
 }
 
+/** Destroy a starbase, updating charts, base lists, docking, and radio reports. */
 export function killb(
   state: GameState,
   x: number,
@@ -107,6 +113,7 @@ export function killb(
   }
 }
 
+/** Destroy an inhabited star system and invalidate its distress event. */
 export function kills(
   state: GameState,
   x: number,
@@ -142,6 +149,7 @@ export function kills(
   quadrant.stars--;
 }
 
+/** Nullify distress calls at the specified quadrant, or mark them as ghosts. */
 export function killd(
   state: GameState,
   x: number,

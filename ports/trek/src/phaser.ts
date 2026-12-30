@@ -14,6 +14,7 @@ import {
   type GameState,
 } from "./trek.js";
 
+// Phaser-hit scaling factors; the formula is documented at the firing loop.
 const ALPHA = 3;
 const BETA = 3;
 const GAMMA = 0.3;
@@ -97,6 +98,11 @@ function automaticBanks(
   return { banks, extra };
 }
 
+/**
+ * Fire up to NBANKS simultaneously.  Manual mode supplies units/course/spread
+ * for each bank; automatic mode allocates units to sorted Klingons.  Spread is
+ * 0..1, with nonzero spread useful when short-range scanners are unavailable.
+ */
 export function phaser(
   state: GameState,
   request: PhaserRequest | undefined,
@@ -198,6 +204,10 @@ export function phaser(
     for (let index = 0; index < state.Etc.nkling; index++) {
       if (bank.units <= 0) break;
       const klingon = state.Etc.klingon[index]!;
+      // Hit = OMEGA * ((spread + ALPHA) * (random + BETA))
+      //       / (distance^2 + EPSILON) * (cos(delta * spread) + GAMMA)
+      //       * bank units.  The distance and angle factors deliberately
+      // crudely approximate the original weapon effectiveness model.
       let distanceFactor =
         (BETA + dependencies.random.franf()) *
         (ALPHA + bank.spread) *

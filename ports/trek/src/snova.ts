@@ -53,6 +53,11 @@ function chooseLocalStar(
   throw new Error("Quadrant star count does not match sector map");
 }
 
+/**
+ * Cause a supernova in a selected or specified quadrant.  A local supernova
+ * may leave the Enterprise with an emergency escape, but one nearby is
+ * immediately fatal.  The affected quadrant becomes uninhabitable forever.
+ */
 export function snova(
   state: GameState,
   starX: number,

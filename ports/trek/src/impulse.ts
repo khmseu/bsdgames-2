@@ -23,6 +23,7 @@ function percent(value: number, total: number): number {
   return Math.trunc((100 * value) / total + 0.5);
 }
 
+/** Move under impulse power, checking energy and mission-time cost first. */
 export function impulse(
   state: GameState,
   dependencies: ImpulseDependencies,

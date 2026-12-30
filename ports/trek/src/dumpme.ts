@@ -19,6 +19,11 @@ export interface DumpDependencies {
   events(finalize: boolean): void;
 }
 
+/**
+ * Relocate the ship after a negative-energy barrier or black hole.  This does
+ * not initialize the destination quadrant; pending device repairs are deferred
+ * by the same time consumed during displacement.
+ */
 export function dumpme(
   state: GameState,
   blackHole: boolean,

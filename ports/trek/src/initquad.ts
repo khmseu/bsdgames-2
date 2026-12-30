@@ -39,6 +39,11 @@ export function sector(state: GameState, random: Random): Coordinate {
   return coordinate;
 }
 
+/**
+ * Populate the current quadrant from the galaxy summary.  Everything except
+ * the Enterprise is placed randomly.  Entering Klingon space raises RED and
+ * may prompt for shields; callers may suppress that check when docking.
+ */
 export function initquad(
   state: GameState,
   disableRedCheck: boolean,

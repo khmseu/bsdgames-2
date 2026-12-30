@@ -11,6 +11,7 @@ export interface Conversion<T> {
   value2?: unknown;
 }
 
+/** Match a C-style abbreviated command or its optional complete suffix. */
 export function completeName(
   input: string,
   abbreviation: string,
@@ -22,6 +23,7 @@ export function completeName(
   return full.startsWith(rest);
 }
 
+/** Find the first conversion-table entry matching an abbreviated input. */
 export function getcodpar<T>(
   input: string,
   table: ReadonlyArray<Conversion<T>>,
@@ -31,12 +33,14 @@ export function getcodpar<T>(
   );
 }
 
+/** Parse one base-ten integer in the original strict token format. */
 export function getintpar(input: string): number | undefined {
   if (!/^[+-]?\d+$/.test(input.trim())) return undefined;
   const value = Number(input);
   return Number.isSafeInteger(value) ? value : undefined;
 }
 
+/** Parse a floating-point token, including optional exponent notation. */
 export function getfltpar(input: string): number | undefined {
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(input.trim())) {
     return undefined;
@@ -44,6 +48,7 @@ export function getfltpar(input: string): number | undefined {
   return Number(input);
 }
 
+/** Parse an abbreviated yes/no response. */
 export function getynpar(input: string): boolean | undefined {
   const match = getcodpar(input.toLowerCase(), [
     { abbreviation: "y", full: "es", value: true },
@@ -52,6 +57,7 @@ export function getynpar(input: string): boolean | undefined {
   return match?.value;
 }
 
+/** Split a command line at the original whitespace/semicolon delimiters. */
 export function splitParameters(line: string): string[] {
   return line.trim().split(/[\s;]+/).filter(Boolean);
 }

@@ -11,6 +11,7 @@ function cInt(value: number): number {
   return Math.trunc(value);
 }
 
+/** Print the original score components and return their long integer total. */
 export function score(
   state: GameState,
   write: (text: string) => void,

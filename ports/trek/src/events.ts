@@ -150,12 +150,18 @@ function processRepair(
   return false;
 }
 
+/**
+ * Advance stardate and Federation resources, processing every event crossed
+ * by the elapsed interval.  It consumes/regenerates energy and life support
+ * after event resolution, and handles rest attacks and cancellation.
+ */
 export function events(
   state: GameState,
   warp: boolean,
   dependencies: EventDependencies,
 ): number {
   if (state.Move.time <= 0) {
+    // A free move still needs time-left recomputation after Klingon kills.
     state.Now.time = state.Now.resource / state.Now.klings;
     return 0;
   }
@@ -163,6 +169,7 @@ export function events(
   state.Ship.cloakgood = true;
   const initialDate = state.Now.date;
   if (state.Move.time > 0.5 && state.Move.resting) {
+    // Long rests create an attack event every half stardate.
     schedule(
       state,
       E_ATTACK,
@@ -208,6 +215,7 @@ export function events(
 
     switch (event.evcode & E_EVENT) {
       case E_SNOVA:
+        // Supernovae immediately schedule their statistical successor.
         dependencies.supernova(-1, 0);
         xresched(
           state,
@@ -218,6 +226,7 @@ export function events(
         );
         break;
       case E_LRTB: {
+        // Requeue before the pull; docked ships are immune to this event.
         xresched(
           state,
           event,
@@ -249,6 +258,7 @@ export function events(
         break;
       }
       case E_KATSB: {
+        // Find a defended base without an existing destruction event.
         if (state.Now.bases <= 0) {
           unschedule(state, event, dependencies.write);
           break;
@@ -305,6 +315,7 @@ export function events(
         break;
       }
       case E_KDESB: {
+        // A stale event is harmless if either the base or Klingons are gone.
         const { x, y } = event;
         unschedule(state, event, dependencies.write);
         const quadrant = state.Quad[x]![y]!;
@@ -316,6 +327,7 @@ export function events(
         break;
       }
       case E_ISSUE: {
+        // Only current, inhabited, Klingon-held systems can issue distress.
         xresched(
           state,
           event,
@@ -350,6 +362,7 @@ export function events(
         break;
       }
       case E_ENSLV: {
+        // A Klingon-free system recovers; otherwise reproduction starts.
         const { x, y, systemname } = event;
         unschedule(state, event, dependencies.write);
         const quadrant = state.Quad[x]![y]!;
@@ -377,6 +390,7 @@ export function events(
         break;
       }
       case E_REPRO: {
+        // Reproduce locally, or place the child in an adjacent legal quadrant.
         let { x, y } = event;
         let quadrant = state.Quad[x]![y]!;
         if (quadrant.klings <= 0) {
@@ -419,6 +433,7 @@ export function events(
         break;
       }
       case E_SNAP:
+        // Snapshot Quad/Event/Now for the negative time-portal case.
         xresched(
           state,
           event,
@@ -430,6 +445,7 @@ export function events(
         state.Game.snap = true;
         break;
       case E_ATTACK:
+        // Rest attacks recur until the rest ends or is cancelled.
         if (!state.Move.resting) {
           unschedule(state, event, dependencies.write);
           break;
@@ -455,6 +471,7 @@ export function events(
   if (restAttack) unschedule(state, restAttack, dependencies.write);
 
   if (!warp) {
+    // Time warps omit normal cloak, regeneration, and reserve consumption.
     if (state.Ship.cloaked) {
       state.Ship.energy -= state.Param.cloakenergy * state.Move.time;
     }

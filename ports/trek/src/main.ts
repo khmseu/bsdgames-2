@@ -66,6 +66,11 @@ class GameFinished extends Error {
   }
 }
 
+/**
+ * Node terminal adapter for the original main/setup/play flow.  Random access,
+ * prompting, and game-end control flow are dependencies at this boundary;
+ * individual game modules remain deterministic and testable.
+ */
 class Runtime {
   private state: GameState = createGameState();
   private random: Random = new MathRandom();

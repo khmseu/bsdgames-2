@@ -6,6 +6,7 @@
 
 import { createGameState } from "./trek.js";
 
+// Global-compatible state exports, equivalent to the C globals in externs.c.
 export const Trek = createGameState();
 export const Ship = Trek.Ship;
 export const Game = Trek.Game;

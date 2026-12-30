@@ -6,6 +6,7 @@
 
 import { DEVICES } from "./trek.js";
 
+/** Announce a device outage with the original responsible officer wording. */
 export function out(device: number, write: (text: string) => void): void {
   const definition = DEVICES[device];
   if (!definition) {

@@ -6,6 +6,7 @@
 
 import { NSECTS, type GameState } from "./trek.js";
 
+// Direction table: three consecutive offsets form one visual course.
 const VISUAL_DELTAS = [
   [-1, -1],
   [-1, 0],
@@ -20,6 +21,10 @@ const VISUAL_DELTAS = [
   [-1, 1],
 ] as const;
 
+/**
+ * Inspect three nearby sectors in a quantized direction.  This is slower and
+ * riskier than using working sensors, so it costs time and permits an attack.
+ */
 export function visual(
   state: GameState,
   direction: number,

@@ -12,6 +12,10 @@ import {
   type Quadrant,
 } from "./trek.js";
 
+/**
+ * Resolve a quadrant's inhabited-system name, including the indirection used
+ * by distressed systems.  Missing or dead systems return undefined.
+ */
 export function systemname(
   state: GameState,
   quadrant: Quadrant,

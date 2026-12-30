@@ -29,6 +29,11 @@ export interface NovaDependencies {
   lose(reason: number): never;
 }
 
+/**
+ * Resolve a torpedo-triggered nova.  A star can survive, nova, become a black
+ * hole, or supernova; a nova propagates to adjacent stars and destroys or
+ * damages nearby Klingons, systems, bases, and the Enterprise.
+ */
 export function nova(
   state: GameState,
   x: number,

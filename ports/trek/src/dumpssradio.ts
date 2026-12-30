@@ -16,6 +16,7 @@ import {
   type Quadrant,
 } from "./trek.js";
 
+/** Reveal distress events that were hidden while subspace radio was damaged. */
 export function dumpssradio(
   state: GameState,
   systemname: (quadrant: Quadrant) => string | undefined,

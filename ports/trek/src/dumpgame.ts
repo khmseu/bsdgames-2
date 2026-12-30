@@ -7,6 +7,7 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import type { GameState } from "./trek.js";
 
+// Bump this whenever the serialized game-state format changes incompatibly.
 export const SAVE_VERSION = 2;
 export const DEFAULT_DUMP_FILE = "trek.dump";
 
@@ -19,6 +20,11 @@ function cloneState(state: GameState): GameState {
   return JSON.parse(JSON.stringify(state)) as GameState;
 }
 
+/**
+ * Save a versioned state for restart.  The TypeScript port uses a portable,
+ * atomically replaced JSON document instead of an address-sensitive memory
+ * image.
+ */
 export async function dumpgame(
   state: GameState,
   path = DEFAULT_DUMP_FILE,
@@ -29,6 +35,10 @@ export async function dumpgame(
   await rename(temporary, path);
 }
 
+/**
+ * Restore a complete saved state.  Missing, malformed, or incompatible saves
+ * are rejected as an unsuccessful restart.
+ */
 export async function restartgame(
   path = DEFAULT_DUMP_FILE,
 ): Promise<GameState | undefined> {

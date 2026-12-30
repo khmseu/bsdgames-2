@@ -29,6 +29,10 @@ export interface LoseDependencies {
   finish(): never;
 }
 
+/**
+ * Print the loss reason, mark the game over, calculate score, and transfer
+ * control to the outer next-game loop.
+ */
 export function lose(
   state: GameState,
   reason: number,

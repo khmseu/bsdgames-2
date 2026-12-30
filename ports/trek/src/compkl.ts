@@ -6,6 +6,7 @@
 
 import type { GameState, Klingon } from "./trek.js";
 
+// Klingon lists are kept in ascending distance order with a small bubble sort.
 function sortKlingons(klingons: Klingon[], count: number): void {
   let changed = true;
   while (changed) {
@@ -22,6 +23,10 @@ function sortKlingons(klingons: Klingon[], count: number): void {
   }
 }
 
+/**
+ * Recompute Klingon distance and average travel distance, then sort the list.
+ * `newQuadrant` makes the current distance the initial average.
+ */
 export function compkldist(state: GameState, newQuadrant: boolean): void {
   if (state.Etc.nkling === 0) {
     return;

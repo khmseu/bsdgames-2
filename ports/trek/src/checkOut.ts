@@ -8,6 +8,10 @@ import { damaged } from "./damaged.js";
 import { out } from "./out.js";
 import { DEVICES, DOCKED, type GameState } from "./trek.js";
 
+/**
+ * Report a damaged device.  It is unavailable unless the ship is docked, in
+ * which case the corresponding starbase equipment can be used.
+ */
 export function checkOut(
   state: GameState,
   device: number,

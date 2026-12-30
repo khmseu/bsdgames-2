@@ -44,6 +44,7 @@ export function schedule(
   parameter: number,
   dependencies?: ScheduleTrace,
 ): TrekEvent {
+  // Schedule at current time plus offset in the first free event slot.
   const date = state.Now.date + offset;
   const slot = state.Event.findIndex((event) => event.evcode === 0);
 
@@ -71,6 +72,7 @@ export function reschedule(
   offset: number,
   write?: (text: string) => void,
 ): void {
+  // Move an event to current time plus offset without changing its slot.
   const date = state.Now.date + offset;
   event.date = date;
 
@@ -89,6 +91,7 @@ export function unschedule(
   event: TrekEvent,
   write?: (text: string) => void,
 ): void {
+  // Delete the event and clear the last-event pointer for its base event type.
   if (state.Trace !== 0) {
     if (!write) {
       throw new Error("schedule tracing requires a writer");
@@ -112,6 +115,7 @@ export function xsched(
   parameter: number,
   dependencies: ScheduleDependencies,
 ): TrekEvent {
+  // Abbreviated scheduling: an event-specific delay factor determines offset.
   const delay =
     (-state.Param.eventdly[eventType]! *
       state.Param.time *
@@ -127,6 +131,7 @@ export function xresched(
   factor: number,
   dependencies: ScheduleDependencies,
 ): void {
+  // Recompute the same abbreviated exponential delay and reschedule in place.
   const delay =
     (-state.Param.eventdly[eventType]! *
       state.Param.time *

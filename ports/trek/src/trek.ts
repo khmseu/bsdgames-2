@@ -33,6 +33,7 @@ export const NINHAB = 32;
 export const Q_DISTRESSED = 0o200;
 export const Q_SYSTEM = 0o77;
 
+/** Sector-map symbols. */
 export const EMPTY = ".";
 export const STAR = "*";
 export const BASE = "#";
@@ -42,6 +43,7 @@ export const KLINGON = "K";
 export const INHABIT = "@";
 export const HOLE = " ";
 
+/** Device indices and common game constants. */
 export const NDEV = 16;
 export const WARP = 0;
 export const SRSCAN = 1;
@@ -58,6 +60,7 @@ export const CLOAK = 11;
 export const XPORTER = 12;
 export const SHUTTLE = 13;
 
+/** Pending-event codes and metadata flags. */
 export const NEVENTS = 12;
 export const E_LRTB = 1;
 export const E_KATSB = 2;
@@ -74,6 +77,7 @@ export const E_HIDDEN = 0o200;
 export const E_EVENT = 0o77;
 export const MAXEVENTS = 25;
 
+/** Maximum local Klingons and ship condition codes. */
 export const MAXKLQUAD = 9;
 export const GREEN = 0;
 export const DOCKED = 1;
@@ -83,6 +87,10 @@ export const MAXBASES = 9;
 export const MAXDISTR = 5;
 export const NBANKS = 6;
 
+/**
+ * Klingon movement phases: old quadrant before/after attack, entering
+ * quadrant before/after attack, and leaving quadrant before/after attack.
+ */
 export const KM_OB = 0;
 export const KM_OA = 1;
 export const KM_EB = 2;
@@ -90,6 +98,7 @@ export const KM_EA = 3;
 export const KM_LB = 4;
 export const KM_LA = 5;
 
+/** Loss-reason codes corresponding to LOSS_MESSAGES. */
 export const L_NOTIME = 1;
 export const L_NOENGY = 2;
 export const L_DSTRYD = 3;
@@ -105,6 +114,12 @@ export const L_CAPTURED = 12;
 export const L_NOCREW = 13;
 export const xTRACE = 1;
 
+/**
+ * Galactic state.  `qsystemname` indexes SYSTEM_NAMES.  Its Q_DISTRESSED bit
+ * means that the low Q_SYSTEM bits instead identify an Event whose systemname
+ * records the star system.  `scanned` is the displayed chart value: -1 is
+ * unknown, 1000 is supernova, and 1001 denotes a known starbase.
+ */
 export const SYSTEM_NAMES = [
   "ERROR",
   "Talos IV",
@@ -176,6 +191,12 @@ export interface TrekEvent {
   systemname: number;
 }
 
+/**
+ * Event systemname values use the same one-based system-name convention as
+ * quadrants.  Hidden and ghost events retain their base event code in E_EVENT:
+ * 0 is unallocated, E_HIDDEN is not reportable by a damaged radio, and
+ * E_GHOST represents an already-expired distress report.
+ */
 export interface Klingon {
   x: number;
   y: number;
@@ -208,6 +229,7 @@ export interface ShipState {
   sectx: number;
   secty: number;
   cond: number;
+  /** The SINS works, but has not yet been calibrated to a starbase. */
   sinsbad: boolean;
   shipname: string;
   ship: string;
@@ -265,6 +287,7 @@ export interface Parameters {
   eventdly: number[];
   navigcrud: number[];
   cloakenergy: number;
+  /** Device damage probabilities. Their sum must be 1000. */
   damprob: number[];
   hitfac: number;
   klingcrew: number;
@@ -288,6 +311,7 @@ export interface OtherState {
   nkling: number;
   fast: boolean;
   starbase: Coordinate;
+  /** Structured equivalent of the original Quad/Event/Now time-warp snapshot. */
   snapshot: WarpSnapshot | null;
   statreport: boolean;
 }

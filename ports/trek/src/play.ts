@@ -50,6 +50,10 @@ export function resolveCommand(command: string) {
   return getcodpar(command, COMMAND_TABLE);
 }
 
+/**
+ * Prepare one command turn, execute the selected command, advance events,
+ * permit Klingon attacks, and finally recompute ship condition.
+ */
 export async function playTurn(
   state: GameState,
   dependencies: PlayDependencies,

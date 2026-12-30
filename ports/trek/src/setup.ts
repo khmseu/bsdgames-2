@@ -76,6 +76,7 @@ function configureParameters(
   initialRandom: Random,
   seed: (value: number) => Random,
 ): Random {
+  // Set length/skill choices and, for tournament play, seed from the code.
   state.Game.length = options.length;
   state.Game.skill = options.skill;
   state.Game.tourn = options.password === "tournament";
@@ -139,6 +140,7 @@ function configureParameters(
   state.Param.damprob[SINS] = 20;
   state.Param.damprob[CLOAK] = 50;
   state.Param.damprob[XPORTER] = 80;
+  // These probabilities intentionally total exactly 1000.
   const probabilityTotal = state.Param.damprob.reduce(
     (sum, value) => sum + value,
     0,
@@ -186,6 +188,7 @@ function configureParameters(
 }
 
 function initializeGalaxy(state: GameState, random: Random): void {
+  // Reset every event and schedule the five permanent statistical events.
   for (let index = 0; index < MAXEVENTS; index++) {
     Object.assign(state.Event[index]!, {
       x: 0,
@@ -231,6 +234,7 @@ function initializeGalaxy(state: GameState, random: Random): void {
   state.Move.endgame = 0;
 
   for (let x = 0; x < NQUADS; x++) {
+    // Generate stars, black holes, and unscanned quadrant summaries.
     for (let y = 0; y < NQUADS; y++) {
       const stars = random.ranf(9) + 1;
       state.Quad[x]![y] = {
@@ -245,6 +249,7 @@ function initializeGalaxy(state: GameState, random: Random): void {
   }
 
   for (let system = 1; system < NINHAB; system++) {
+    // Select distinct inhabited star systems.
     let x: number;
     let y: number;
     do {
@@ -255,6 +260,7 @@ function initializeGalaxy(state: GameState, random: Random): void {
   }
 
   for (let base = 0; base < state.Param.bases; base++) {
+    // Position distinct starbases; Enterprise starts at the first.
     let x: number;
     let y: number;
     do {
@@ -271,6 +277,7 @@ function initializeGalaxy(state: GameState, random: Random): void {
   }
 
   for (let remaining = state.Param.klings; remaining > 0; ) {
+    // Distribute Klingons in small groups without exceeding a quadrant limit.
     let group = random.ranf(4) + 1;
     if (group > remaining) group = remaining;
     let x: number;
@@ -286,6 +293,10 @@ function initializeGalaxy(state: GameState, random: Random): void {
   }
 }
 
+/**
+ * Initialize all game parameters and the galaxy, print the initial summary,
+ * populate the starting quadrant, scan it, and permit the opening attack.
+ */
 export function setup(
   state: GameState,
   options: SetupOptions,

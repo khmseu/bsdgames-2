@@ -27,6 +27,11 @@ export interface RamDependencies {
   damage(device: number, amount: number): void;
 }
 
+/**
+ * Resolve collision with a Klingon, star, inhabited system, or starbase.
+ * Destroyable objects are removed, but every nonfatal collision causes
+ * casualties and widespread ship damage.
+ */
 export function ram(
   state: GameState,
   x: number,

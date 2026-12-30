@@ -6,6 +6,11 @@
 
 import { LRSCAN, NQUADS, type GameState } from "./trek.js";
 
+/**
+ * Print neighboring quadrants as a three-digit Klingon/base/star summary.
+ * `///` denotes a supernova.  Every successful scan updates the long-range
+ * computer chart.
+ */
 export function lrscan(
   state: GameState,
   checkOut: (device: number) => boolean,

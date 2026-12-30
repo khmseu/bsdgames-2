@@ -69,6 +69,12 @@ function statusRow(
   }
 }
 
+/**
+ * Produce a short-range scan, status report, or both.  A positive flag is an
+ * automatic scan, zero permits an optional persistent status report, and a
+ * negative flag prints status only.  Every map scan updates the computer
+ * chart.
+ */
 export function srscan(
   state: GameState,
   flag: number,

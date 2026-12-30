@@ -62,6 +62,12 @@ function restoreSnapshot(state: GameState, snapshot: WarpSnapshot): void {
   };
 }
 
+/**
+ * Shared warp engine for normal moves, ramming moves, and automatic escape.
+ * `distance` is captain-supplied for normal commands and internally supplied
+ * for emergency override.  The shared movement engine handles the actual
+ * travel; this routine adds warnings, energy use, and warp-nine anomalies.
+ */
 export function warp(
   state: GameState,
   flag: number,

@@ -15,6 +15,7 @@ export interface CaptureDependencies {
   killKlingon(x: number, y: number): void;
 }
 
+/** Select a random Klingon when more than one is present. */
 export function selectklingon(state: GameState, random: Random): Klingon {
   const index =
     state.Etc.nkling < 2 ? 0 : random.ranf(state.Etc.nkling);
@@ -23,6 +24,10 @@ export function selectklingon(state: GameState, random: Random): Klingon {
   return klingon;
 }
 
+/**
+ * Request surrender over subspace radio.  Surrender probability depends on
+ * remaining Klingon/Enterprise power and the number of Klingons present.
+ */
 export function capture(
   state: GameState,
   dependencies: CaptureDependencies,

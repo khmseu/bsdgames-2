@@ -34,6 +34,13 @@ function trunc(value: number): number {
   return Math.trunc(value);
 }
 
+/**
+ * Shared warp/impulse movement engine.  It converts course to normalized
+ * sector deltas, perturbs the course when SINS is damaged or uncalibrated,
+ * truncates at a long-range tractor beam, handles objects and quadrant
+ * boundaries, and lets Klingons attack while leaving a quadrant.  It returns
+ * the actual elapsed time because collisions and traps can shorten a move.
+ */
 export function move(
   state: GameState,
   ramFlag: number,

@@ -40,6 +40,11 @@ function cTrunc(value: number): number {
   return Math.trunc(value);
 }
 
+/**
+ * Randomize a torpedo course.  Excess spread can misfire, damage the tubes,
+ * and randomize the course further; raised shields and docking double the
+ * effect on aiming accuracy.
+ */
 export function randcourse(
   state: GameState,
   torpedoNumber: number,
@@ -151,6 +156,10 @@ function renderTrack(
   }
 }
 
+/**
+ * Fire one torpedo or a three-torpedo burst.  Torpedoes retain power over
+ * distance, but their course error increases with range and shield state.
+ */
 export function torped(
   state: GameState,
   request: TorpedoRequest | undefined,

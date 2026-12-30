@@ -22,6 +22,12 @@ export interface ShieldDependencies {
   write(text: string): void;
 }
 
+/**
+ * Control shields (automatic or manual) and the cloaking device.  A positive
+ * flag is automatic shield-up on condition red; negative selects cloak; zero
+ * controls shields explicitly.  Changing either state costs a move, and
+ * same-move shield attacks use a reduced transition effectiveness.
+ */
 export function shield(
   state: GameState,
   flag: number,

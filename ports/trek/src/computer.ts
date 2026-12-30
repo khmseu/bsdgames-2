@@ -67,6 +67,10 @@ function printCalculation(
   write(`: course ${course}  dist ${distance.toFixed(3)}\n`);
 }
 
+/**
+ * On-board computer requests: chart, trajectory, course/move, score, phaser
+ * effectiveness, warp/impulse costs, and the visible distress list.
+ */
 export function computer(
   state: GameState,
   request: ComputerRequest,

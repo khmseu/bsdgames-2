@@ -22,6 +22,11 @@ export interface CheckConditionDependencies {
   killDistress(x: number, y: number, inform: boolean): void;
 }
 
+/**
+ * Check ship survival and post-move condition.  Supernova recovery is skipped
+ * during automatic override; otherwise it escapes or loses the ship, clears
+ * irrelevant distress calls, and derives RED/YELLOW/GREEN condition.
+ */
 export function checkcond(
   state: GameState,
   dependencies: CheckConditionDependencies,

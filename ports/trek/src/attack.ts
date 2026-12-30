@@ -35,12 +35,19 @@ function selectDamagedDevice(state: GameState, random: Random): number {
   return index - 1;
 }
 
+/**
+ * Perform a Klingon attack when the move is not free, the quadrant is active,
+ * and the cloak is effective.  Klingons move before and after firing.  Hits
+ * damage shields and ship energy, can critically damage devices, and may cause
+ * crew casualties.
+ */
 export function attack(
   state: GameState,
   resting: boolean,
   dependencies: AttackDependencies,
 ): void {
   if (state.Move.free) {
+    // Free commands do not provoke an attack.
     return;
   }
   const quadrant = state.Quad[state.Ship.quadx]![state.Ship.quady]!;
@@ -69,6 +76,7 @@ export function attack(
   let announced = false;
 
   for (let index = 0; index < state.Etc.nkling; index++) {
+    // Low-power Klingons conserve energy and do not attack.
     const klingon = state.Etc.klingon[index]!;
     if (klingon.power < 20) {
       continue;
@@ -80,6 +88,7 @@ export function attack(
       announced = true;
     }
 
+    // Compute the directional effectiveness and deplete attacker power.
     const dustFactor = 0.9 + 0.01 * dependencies.random.franf();
     let hit = cTrunc(
       klingon.power *
@@ -95,6 +104,7 @@ export function attack(
 
     let shieldAbsorbed = 0;
     if (state.Ship.shldup || state.Move.shldchg) {
+      // Shields absorb a proportional share, capped by available shield power.
       const proportion = state.Ship.shield / state.Param.shield;
       shieldAbsorbed = cTrunc(proportion * changeFactor * hit);
       if (shieldAbsorbed > state.Ship.shield) {
@@ -122,6 +132,8 @@ export function attack(
     state.Ship.energy -= hit;
 
     if (
+      // Threshold selection varies with skill; critical damage chooses a device
+      // according to the original probability vector.
       hit >=
       (15 - state.Game.skill) * (25 - dependencies.random.ranf(12))
     ) {
@@ -147,6 +159,7 @@ export function attack(
   }
 
   if (maxHit >= 200 || totalHit >= 500) {
+    // Severe total or peak hits may produce casualties.
     const casualties = cTrunc(
       totalHit * 0.015 * dependencies.random.franf(),
     );

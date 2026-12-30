@@ -6,6 +6,7 @@
 
 import type { GameState } from "./trek.js";
 
+/** Set the warp factor used by later movement commands and validate its range. */
 export function setwarp(
   state: GameState,
   warpFactor: number,

@@ -17,6 +17,10 @@ export interface DamageDependencies {
   write(text: string): void;
 }
 
+/**
+ * Add repair time to a device.  Damage is measured in stardates; docked ships
+ * repair faster, and repeated damage extends the existing repair event.
+ */
 export function damage(
   state: GameState,
   device: number,

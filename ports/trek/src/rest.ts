@@ -11,6 +11,11 @@ export interface RestDependencies {
   write(text: string): void;
 }
 
+/**
+ * Wait for repairs or any other timed event.  Klingons attack during a long
+ * rest, a rest cannot continue through a tractor beam, and significant
+ * events may prompt the captain to cancel it.
+ */
 export function rest(
   state: GameState,
   duration: number,

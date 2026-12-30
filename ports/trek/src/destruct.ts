@@ -16,6 +16,10 @@ export interface DestructDependencies {
   lose(reason: number): never;
 }
 
+/**
+ * Run the password-protected self-destruct sequence.  The blast can destroy
+ * nearby Klingons, so a captain may still win by taking the final one.
+ */
 export function destruct(
   state: GameState,
   dependencies: DestructDependencies,

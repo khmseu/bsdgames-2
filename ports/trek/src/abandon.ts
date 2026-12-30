@@ -32,6 +32,12 @@ export interface AbandonDependencies {
   systemname(): string | undefined;
 }
 
+/**
+ * Abandon Enterprise to the shuttlecraft, beam the crew to a present system
+ * when possible, and seek prisoner exchange at a surviving starbase.  A
+ * successful exchange outfits the Fairie Queene, removes old repair events,
+ * redistributes damage probabilities, and restarts beside a base.
+ */
 export function abandon(
   state: GameState,
   dependencies: AbandonDependencies,
@@ -42,6 +48,7 @@ export function abandon(
   }
 
   if (state.Ship.cond !== 1) {
+    // Decide the fate of the crew left behind.
     if (dependencies.damaged(SHUTTLE)) {
       dependencies.out(SHUTTLE);
       return;
@@ -61,6 +68,7 @@ export function abandon(
   }
 
   if (
+    // Prisoners may be exchanged only while a Federation starbase survives.
     state.Now.bases === 0 ||
     state.Game.captives < 20 * state.Game.skill
   ) {
@@ -72,6 +80,7 @@ export function abandon(
       "  functional ship, the Fairie Queene.\n",
   );
   state.Ship.ship = QUEENE;
+  // Re-outfit the replacement ship.
   state.Ship.shipname = "Fairie Queene";
   state.Param.energy = state.Ship.energy = 3000;
   state.Param.torped = state.Ship.torped = 6;
@@ -84,6 +93,7 @@ export function abandon(
   state.Ship.cond = GREEN;
 
   for (const event of state.Event) {
+    // Clear old-ship damage before redistributing device probabilities.
     if (event.evcode === E_FIXDV) {
       unschedule(state, event, dependencies.write);
     }
@@ -94,6 +104,7 @@ export function abandon(
   state.Param.damprob[SHUTTLE] = 0;
   state.Param.damprob[CLOAK] = 0;
   while (probability > 0) {
+    // Redistribute disabled shuttle/cloak probability across remaining devices.
     for (let device = 0; device < NDEV; device++) {
       if (state.Param.damprob[device] === 0) continue;
       state.Param.damprob[device]!++;
@@ -106,6 +117,7 @@ export function abandon(
   state.Ship.quadx = state.Now.base[base]!.x;
   state.Ship.quady = state.Now.base[base]!.y;
   while (true) {
+    // Place the Queene beside the selected starbase, then dock it.
     dependencies.initQuadrant(true);
     state.Sect[state.Ship.sectx]![state.Ship.secty] = EMPTY;
     for (let attempt = 0; attempt < 5; attempt++) {
