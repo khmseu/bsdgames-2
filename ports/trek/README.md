@@ -44,6 +44,7 @@ original units are ported:
 - `torped.c` — photon torpedo targeting, bursts, and misfires
 - `phaser.c` — manual and automatic phaser-bank firing
 - `kill.c` — destruction accounting and distress-call invalidation
+- `nova.c` / `snova.c` — nova chains and quadrant-destroying supernovas
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
