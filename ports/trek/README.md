@@ -47,6 +47,7 @@ original units are ported:
 - `nova.c` / `snova.c` — nova chains and quadrant-destroying supernovas
 - `capture.c`, `abandon.c`, and `destruct.c` — surrender, ship loss, and self-destruct flows
 - `score.c`, `win.c`, and `lose.c` — scoring, promotion, and termination
+- `events.c` — timed simulation events and resource progression
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added

@@ -17,6 +17,8 @@ export { dumpme } from "./dumpme.js";
 export type { DumpDependencies } from "./dumpme.js";
 export { getcodi } from "./getcodi.js";
 export type { CourseDistance, CourseDistanceInput } from "./getcodi.js";
+export { events } from "./events.js";
+export type { EventDependencies } from "./events.js";
 export { lengthLabel, LENGTH_LABELS, skillLabel, SKILL_LABELS } from "./gameLabels.js";
 export { impulse } from "./impulse.js";
 export type { ImpulseDependencies } from "./impulse.js";
