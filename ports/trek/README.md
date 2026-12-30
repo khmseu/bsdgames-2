@@ -25,6 +25,9 @@ original units are ported:
 - `compkl.c` — Klingon distance calculation and ordering
 - `initquad.c` — current-quadrant and sector-map initialization
 - `checkcond.c` — post-move loss and condition-state transitions
+- `getcodi.c` — course and distance input validation
+- `out.c` / `check_out.c` — damaged-device announcements and docked fallback
+- `dcrept.c` — damage control reports
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
