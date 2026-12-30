@@ -22,6 +22,9 @@ original units are ported:
 - `damaged.c` — device repair-event lookup
 - `schedule.c` — event scheduling, rescheduling, and removal
 - `damage.c` — scheduling and extending device repairs
+- `compkl.c` — Klingon distance calculation and ordering
+- `initquad.c` — current-quadrant and sector-map initialization
+- `checkcond.c` — post-move loss and condition-state transitions
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added

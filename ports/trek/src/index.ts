@@ -3,6 +3,11 @@ export type { AutomaticOverrideDependencies } from "./autover.js";
 export { damaged } from "./damaged.js";
 export { damage } from "./damage.js";
 export type { DamageDependencies } from "./damage.js";
+export { compkldist } from "./compkl.js";
+export { checkcond } from "./checkcond.js";
+export type { CheckConditionDependencies } from "./checkcond.js";
+export { initquad, sector } from "./initquad.js";
+export type { InitQuadrantDependencies } from "./initquad.js";
 export { MathRandom } from "./ranf.js";
 export type { Random } from "./ranf.js";
 export {
