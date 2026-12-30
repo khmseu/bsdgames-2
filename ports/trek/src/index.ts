@@ -19,6 +19,15 @@ export { getcodi } from "./getcodi.js";
 export type { CourseDistance, CourseDistanceInput } from "./getcodi.js";
 export { help } from "./help.js";
 export type { HelpDependencies } from "./help.js";
+export {
+  completeName,
+  getcodpar,
+  getfltpar,
+  getintpar,
+  getynpar,
+  splitParameters,
+} from "./getpar.js";
+export type { Conversion } from "./getpar.js";
 export { events } from "./events.js";
 export type { EventDependencies } from "./events.js";
 export { lengthLabel, LENGTH_LABELS, skillLabel, SKILL_LABELS } from "./gameLabels.js";
@@ -33,9 +42,25 @@ export { dumpgame, restartgame, DEFAULT_DUMP_FILE, SAVE_VERSION } from "./dumpga
 export { dumpssradio } from "./dumpssradio.js";
 export { computer, kalc } from "./computer.js";
 export type { ComputerDependencies, ComputerRequest } from "./computer.js";
+export { cgetc } from "./cgetc.js";
+export type { CharacterInput } from "./cgetc.js";
 export { out } from "./out.js";
+export {
+  Etc,
+  Event,
+  Game,
+  Move,
+  Now,
+  Param,
+  Quad,
+  Sect,
+  Ship,
+  Trek,
+} from "./externs.js";
 export { phaser } from "./phaser.js";
 export type { PhaserBank, PhaserDependencies, PhaserRequest } from "./phaser.js";
+export { COMMAND_TABLE, playTurn, resolveCommand } from "./play.js";
+export type { CommandAction, PlayDependencies } from "./play.js";
 export { initquad, sector } from "./initquad.js";
 export type { InitQuadrantDependencies } from "./initquad.js";
 export { klmove } from "./klmove.js";
@@ -56,6 +81,7 @@ export type { RamDependencies } from "./ram.js";
 export { rest } from "./rest.js";
 export type { RestDependencies } from "./rest.js";
 export { score } from "./score.js";
+export { main } from "./main.js";
 export { setup } from "./setup.js";
 export type { SetupDependencies, SetupOptions } from "./setup.js";
 export {

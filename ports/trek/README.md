@@ -12,12 +12,12 @@ testable without changing their behavior.
 
 ## Current status
 
-This is a foundation release, not yet a complete playable game. The following
-original units are ported:
+All 51 original C/header units are represented in the TypeScript port. The
+game is runnable from a Node.js terminal.
 
-- `trek.h` — constants, state structures, devices, and system names
-- `ranf.c` — random range and fractional helpers
-- `autover.c` — automatic supernova override
+- all game commands and simulation events
+- terminal input, command abbreviations, save/restart, scoring, and setup
+- original game documentation and BSD attribution
 - `systemname.c` — inhabited and distressed starsystem name lookup
 - `damaged.c` — device repair-event lookup
 - `schedule.c` — event scheduling, rescheduling, and removal
@@ -52,9 +52,7 @@ original units are ported:
 - `computer.c` — chart, trajectory, course, cost, and distress requests
 - `help.c`, `dumpssradio.c`, and `dumpgame.c` — rescue, radio, and save/restart
 
-The remaining source units and their dependency order are tracked in
-[`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
-after the command loop and terminal reader are ported.
+[`PORT-PLAN.md`](PORT-PLAN.md) records the completed source-to-target mapping.
 
 ## Development
 
@@ -64,6 +62,7 @@ Requires Node.js 24 or newer.
 npm install
 npm test
 npm run build
+npm exec trek
 ```
 
 ## Documentation

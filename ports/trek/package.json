@@ -5,6 +5,9 @@
   "description": "TypeScript/Node.js port of the BSD trek game",
   "license": "BSD-3-Clause",
   "type": "module",
+  "bin": {
+    "trek": "dist/src/main.js"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build --silent && node --test dist/test/*.test.js",
