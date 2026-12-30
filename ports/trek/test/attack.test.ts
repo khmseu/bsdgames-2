@@ -55,8 +55,7 @@ test("attack observes free, empty, supernova, cloak, and dock exits", () => {
   const scenarios = [
     (state: ReturnType<typeof attackState>) => (state.Move.free = true),
     (state: ReturnType<typeof attackState>) => (state.Etc.nkling = 0),
-    (state: ReturnType<typeof attackState>) =>
-      (state.Quad[0]![0]!.stars = -1),
+    (state: ReturnType<typeof attackState>) => (state.Quad[0]![0]!.stars = -1),
     (state: ReturnType<typeof attackState>) => {
       state.Ship.cloaked = true;
       state.Ship.cloakgood = true;

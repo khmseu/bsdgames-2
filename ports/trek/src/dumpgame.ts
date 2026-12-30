@@ -74,11 +74,7 @@ export async function restartgame(
   const restored = cloneState(save.state);
   for (let index = 0; index < restored.Now.eventptr.length; index++) {
     const pointer = restored.Now.eventptr[index];
-    if (
-      pointer &&
-      "evcode" in pointer &&
-      typeof pointer.evcode === "number"
-    ) {
+    if (pointer && "evcode" in pointer && typeof pointer.evcode === "number") {
       const matching = restored.Event.find(
         (event) =>
           event.x === pointer.x &&

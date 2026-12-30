@@ -31,7 +31,11 @@ test("lrscan checks damage, updates chart values, and preserves barriers", () =>
     (text) => output.push(text),
   );
   assert.equal(output.length, 0);
-  lrscan(state, () => false, (text: string) => output.push(text));
+  lrscan(
+    state,
+    () => false,
+    (text: string) => output.push(text),
+  );
 
   assert.equal(state.Quad[0]![0]!.scanned, 213);
   assert.equal(state.Quad[0]![1]!.scanned, 1000);
@@ -74,11 +78,7 @@ test("srscan renders map, status rows, and distressed system data", () => {
   state.Quad[0]![0]!.qsystemname = Q_DISTRESSED | 1;
   const output: string[] = [];
 
-  srscan(
-    state,
-    0,
-    srDependencies({ write: (text) => output.push(text) }),
-  );
+  srscan(state, 0, srDependencies({ write: (text) => output.push(text) }));
 
   const rendered = output.join("");
   assert.ok(rendered.includes("Short range sensor scan"));

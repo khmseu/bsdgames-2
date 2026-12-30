@@ -14,10 +14,13 @@ test("local UI bridges a real Trek session and rejects other origins and session
   const origin = `http://127.0.0.1:${port}`;
   const url = `ws://127.0.0.1:${port}/game`;
   const clients: WebSocket[] = [];
-  t.after(() => new Promise<void>((resolve, reject) => {
-    for (const client of clients) client.terminate();
-    server.close((error) => error ? reject(error) : resolve());
-  }));
+  t.after(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        for (const client of clients) client.terminate();
+        server.close((error) => (error ? reject(error) : resolve()));
+      }),
+  );
 
   const page = await fetch(origin);
   assert.equal(page.status, 200);
@@ -39,7 +42,10 @@ test("local UI bridges a real Trek session and rejects other origins and session
   let transcript = "";
   let wake: (() => void) | undefined;
   client.on("message", (raw) => {
-    const message = JSON.parse(raw.toString()) as { type: string; text?: string };
+    const message = JSON.parse(raw.toString()) as {
+      type: string;
+      text?: string;
+    };
     if (message.type === "output") transcript += message.text;
     wake?.();
   });
@@ -49,10 +55,15 @@ test("local UI bridges a real Trek session and rejects other origins and session
     const deadline = Date.now() + 5000;
     try {
       while (!transcript.slice(start).includes(text) && Date.now() < deadline) {
-        await new Promise<void>((resolve) => { wake = resolve; });
+        await new Promise<void>((resolve) => {
+          wake = resolve;
+        });
         wake = undefined;
       }
-      assert.ok(transcript.slice(start).includes(text), `Missing "${text}" in: ${transcript}`);
+      assert.ok(
+        transcript.slice(start).includes(text),
+        `Missing "${text}" in: ${transcript}`,
+      );
     } finally {
       clearTimeout(timeout);
     }
@@ -87,7 +98,10 @@ test("local UI bridges a real Trek session and rejects other origins and session
   await waitFor("Request:", start);
   start = transcript.length;
   send("?");
-  await waitFor("chart trajectory course move score pheff warpcost impcost distresslist", start);
+  await waitFor(
+    "chart trajectory course move score pheff warpcost impcost distresslist",
+    start,
+  );
   await waitFor("Request:", start);
   start = transcript.length;
   send("nonsense");
@@ -102,7 +116,11 @@ test("local UI bridges a real Trek session and rejects other origins and session
   await waitFor("Another game:", start);
   send("no");
   const [exitMessage] = await once(client, "message");
-  assert.deepEqual(JSON.parse(exitMessage.toString()), { type: "exit", code: 0, signal: null });
+  assert.deepEqual(JSON.parse(exitMessage.toString()), {
+    type: "exit",
+    code: 0,
+    signal: null,
+  });
   await once(client, "close");
 
   const replacement = new WebSocket(url, { origin });

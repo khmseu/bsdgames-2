@@ -102,7 +102,9 @@ export function srscan(
     quadrant = state.Quad[state.Ship.quadx]![state.Ship.quady]!;
     quadrant.scanned =
       quadrant.klings * 100 + quadrant.bases * 10 + quadrant.stars;
-    dependencies.write(`  ${Array.from({ length: NSECTS }, (_, i) => `${i} `).join("")}\n`);
+    dependencies.write(
+      `  ${Array.from({ length: NSECTS }, (_, i) => `${i} `).join("")}\n`,
+    );
   }
 
   for (let x = 0; x < NSECTS; x++) {
@@ -133,8 +135,6 @@ export function srscan(
     dependencies.write("Distressed ");
   }
   if (quadrant?.qsystemname) {
-    dependencies.write(
-      `Starsystem ${dependencies.systemname(quadrant)}\n`,
-    );
+    dependencies.write(`Starsystem ${dependencies.systemname(quadrant)}\n`);
   }
 }

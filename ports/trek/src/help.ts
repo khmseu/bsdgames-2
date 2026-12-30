@@ -31,10 +31,7 @@ export interface HelpDependencies {
  * determines the success chance over three attempts; each success still needs
  * an empty adjacent sector, searched for up to five tries.
  */
-export function help(
-  state: GameState,
-  dependencies: HelpDependencies,
-): void {
+export function help(state: GameState, dependencies: HelpDependencies): void {
   if (state.Ship.cond === DOCKED) {
     dependencies.write("Uhura: But Captain, we're already docked\n");
     return;
@@ -44,9 +41,7 @@ export function help(
     return;
   }
   if (state.Now.bases <= 0) {
-    dependencies.write(
-      "Uhura: I'm not getting any response from starbase\n",
-    );
+    dependencies.write("Uhura: I'm not getting any response from starbase\n");
     return;
   }
 
@@ -74,9 +69,7 @@ export function help(
   dependencies.write(
     `Starbase in ${state.Ship.quadx},${state.Ship.quady} responds\n`,
   );
-  const failureThreshold = (
-    1 - 0.94 ** distance
-  ) ** (1 / 3);
+  const failureThreshold = (1 - 0.94 ** distance) ** (1 / 3);
   const attempts = ["first", "second", "third"];
 
   for (const attempt of attempts) {
@@ -84,16 +77,10 @@ export function help(
     dependencies.write(`${attempt} attempt to rematerialize `);
     if (dependencies.random.franf() > failureThreshold) {
       for (let placement = 0; placement < 5; placement++) {
-        const x =
-          state.Etc.starbase.x + dependencies.random.ranf(3) - 1;
+        const x = state.Etc.starbase.x + dependencies.random.ranf(3) - 1;
         if (x < 0 || x >= NSECTS) continue;
-        const y =
-          state.Etc.starbase.y + dependencies.random.ranf(3) - 1;
-        if (
-          y < 0 ||
-          y >= NSECTS ||
-          state.Sect[x]![y] !== EMPTY
-        ) {
+        const y = state.Etc.starbase.y + dependencies.random.ranf(3) - 1;
+        if (y < 0 || y >= NSECTS || state.Sect[x]![y] !== EMPTY) {
           continue;
         }
         dependencies.write("succeeds\n");

@@ -30,7 +30,12 @@ export {
 export type { Conversion } from "./getpar.js";
 export { events } from "./events.js";
 export type { EventDependencies } from "./events.js";
-export { lengthLabel, LENGTH_LABELS, skillLabel, SKILL_LABELS } from "./gameLabels.js";
+export {
+  lengthLabel,
+  LENGTH_LABELS,
+  skillLabel,
+  SKILL_LABELS,
+} from "./gameLabels.js";
 export { impulse } from "./impulse.js";
 export type { ImpulseDependencies } from "./impulse.js";
 export { compkldist } from "./compkl.js";
@@ -38,7 +43,12 @@ export { checkcond } from "./checkcond.js";
 export type { CheckConditionDependencies } from "./checkcond.js";
 export { checkOut } from "./checkOut.js";
 export { dcrept } from "./dcrept.js";
-export { dumpgame, restartgame, DEFAULT_DUMP_FILE, SAVE_VERSION } from "./dumpgame.js";
+export {
+  dumpgame,
+  restartgame,
+  DEFAULT_DUMP_FILE,
+  SAVE_VERSION,
+} from "./dumpgame.js";
 export { dumpssradio } from "./dumpssradio.js";
 export { computer, kalc } from "./computer.js";
 export type { ComputerDependencies, ComputerRequest } from "./computer.js";
@@ -58,7 +68,11 @@ export {
   Trek,
 } from "./externs.js";
 export { phaser } from "./phaser.js";
-export type { PhaserBank, PhaserDependencies, PhaserRequest } from "./phaser.js";
+export type {
+  PhaserBank,
+  PhaserDependencies,
+  PhaserRequest,
+} from "./phaser.js";
 export { COMMAND_TABLE, playTurn, resolveCommand } from "./play.js";
 export type { CommandAction, PlayDependencies } from "./play.js";
 export { initquad, sector } from "./initquad.js";

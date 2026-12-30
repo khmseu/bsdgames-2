@@ -84,7 +84,10 @@ test("move stops before an obstacle while the computer works", () => {
   assert.equal(state.Ship.sectx, 5);
   assert.equal(state.Ship.energy, 90);
   assert.equal(time, 0);
-  assert.equal(output[0], "Computer reports navigation error; Enterprise stopped at 5,5\n");
+  assert.equal(
+    output[0],
+    "Computer reports navigation error; Enterprise stopped at 5,5\n",
+  );
   assert.equal(state.Sect[4]![5], STAR);
 });
 
@@ -142,7 +145,14 @@ test("move entering a boundary attacks, checks conditions, and bounces", () => {
 
   move(state, 0, 0, 1, 1, dependencies);
 
-  assert.deepEqual(calls, ["distance", "attack", "condition", "dump", "init", "distance"]);
+  assert.deepEqual(calls, [
+    "distance",
+    "attack",
+    "condition",
+    "dump",
+    "init",
+    "distance",
+  ]);
 });
 
 test("move loses at the negative energy barrier if the computer is damaged", () => {

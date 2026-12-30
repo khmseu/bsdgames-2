@@ -19,8 +19,16 @@ const dependencies = (
 
 test("rest ignores non-positive durations", () => {
   const state = createGameState();
-  rest(state, 0, dependencies({ confirm: () => assert.fail("unexpected prompt") }));
-  rest(state, -1, dependencies({ confirm: () => assert.fail("unexpected prompt") }));
+  rest(
+    state,
+    0,
+    dependencies({ confirm: () => assert.fail("unexpected prompt") }),
+  );
+  rest(
+    state,
+    -1,
+    dependencies({ confirm: () => assert.fail("unexpected prompt") }),
+  );
   assert.equal(state.Move.resting, false);
 });
 

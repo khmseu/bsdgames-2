@@ -43,14 +43,19 @@ export function createTrekServer() {
     }
     try {
       const body = await readFile(path);
-      response.writeHead(200, {
-        "Content-Type": mimeTypes[extname(path)] ?? "application/octet-stream",
-        "X-Content-Type-Options": "nosniff",
-        "Cache-Control": "no-store",
-      }).end(body);
+      response
+        .writeHead(200, {
+          "Content-Type":
+            mimeTypes[extname(path)] ?? "application/octet-stream",
+          "X-Content-Type-Options": "nosniff",
+          "Cache-Control": "no-store",
+        })
+        .end(body);
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT" ||
-          (error as NodeJS.ErrnoException).code === "EISDIR") {
+      if (
+        (error as NodeJS.ErrnoException).code === "ENOENT" ||
+        (error as NodeJS.ErrnoException).code === "EISDIR"
+      ) {
         response.writeHead(404).end("Not found");
       } else {
         console.error("Unable to read web asset:", error);
@@ -60,8 +65,11 @@ export function createTrekServer() {
   });
   const sockets = new WebSocketServer({ noServer: true, maxPayload: 8192 });
   server.on("upgrade", (request, socket, head) => {
-    if (!localRequest(request) || request.url !== "/game" ||
-        request.headers.origin !== `http://${request.headers.host}`) {
+    if (
+      !localRequest(request) ||
+      request.url !== "/game" ||
+      request.headers.origin !== `http://${request.headers.host}`
+    ) {
       socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n");
       return;
     }
@@ -71,10 +79,14 @@ export function createTrekServer() {
   });
   sockets.on("connection", (client) => {
     const send = (message: object) => {
-      if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify(message));
+      if (client.readyState === WebSocket.OPEN)
+        client.send(JSON.stringify(message));
     };
     if (game) {
-      send({ type: "error", text: "Another game is already open. Close it before starting a new one." });
+      send({
+        type: "error",
+        text: "Another game is already open. Close it before starting a new one.",
+      });
       client.close();
       return;
     }
@@ -87,7 +99,9 @@ export function createTrekServer() {
     child.stderr.setEncoding("utf8");
     child.stdout.on("data", (text: string) => send({ type: "output", text }));
     child.stderr.on("data", (text: string) => send({ type: "error", text }));
-    child.on("error", (error) => send({ type: "error", text: `Could not start Trek: ${error.message}` }));
+    child.on("error", (error) =>
+      send({ type: "error", text: `Could not start Trek: ${error.message}` }),
+    );
     child.on("close", (code, signal) => {
       if (game === child) game = undefined;
       send({ type: "exit", code, signal });
@@ -105,16 +119,25 @@ export function createTrekServer() {
         client.close(1007, "Invalid JSON");
         return;
       }
-      if (typeof message !== "object" || message === null ||
-          !("input" in message) || typeof message.input !== "string" ||
-          /[\r\n]/.test(message.input) || message.input.length > 4096) {
+      if (
+        typeof message !== "object" ||
+        message === null ||
+        !("input" in message) ||
+        typeof message.input !== "string" ||
+        /[\r\n]/.test(message.input) ||
+        message.input.length > 4096
+      ) {
         client.close(1008, "Invalid input");
         return;
       }
       if (child.stdin.writable) child.stdin.write(`${message.input}\n`);
     });
-    client.on("error", (error) => console.error("Game connection error:", error));
-    child.stdin.on("error", (error) => send({ type: "error", text: `Game input failed: ${error.message}` }));
+    client.on("error", (error) =>
+      console.error("Game connection error:", error),
+    );
+    child.stdin.on("error", (error) =>
+      send({ type: "error", text: `Game input failed: ${error.message}` }),
+    );
     client.on("close", () => {
       if (child.exitCode === null && child.signalCode === null) child.kill();
     });
@@ -126,7 +149,10 @@ export function createTrekServer() {
   return server;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   const port = Number(process.env.PORT ?? 3000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error("PORT must be an integer between 1 and 65535");

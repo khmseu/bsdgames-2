@@ -108,8 +108,7 @@ export function warp(
 
   if (
     state.Ship.warp > 6 &&
-    dependencies.random.ranf(100) <
-      20 + 15 * (state.Ship.warp - 6)
+    dependencies.random.ranf(100) < 20 + 15 * (state.Ship.warp - 6)
   ) {
     const fraction = dependencies.random.franf();
     distance *= fraction;
@@ -145,9 +144,7 @@ export function warp(
   if (percentUsed < 70) {
     if (percentUsed < 35 || !state.Game.snap) {
       const portalTime =
-        (state.Ship.warp - 8) *
-        distance *
-        (dependencies.random.franf() + 1);
+        (state.Ship.warp - 8) * distance * (dependencies.random.franf() + 1);
       state.Now.date += portalTime;
       dependencies.write(
         `Positive time portal entered -- it is now Stardate ${state.Now.date.toFixed(2)}\n`,
@@ -172,12 +169,7 @@ export function warp(
     );
     for (const event of state.Event) {
       if (event.evcode === E_FIXDV) {
-        reschedule(
-          state,
-          event,
-          event.date - oldDate,
-          dependencies.write,
-        );
+        reschedule(state, event, event.date - oldDate, dependencies.write);
       }
     }
     return;

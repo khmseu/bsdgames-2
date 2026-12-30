@@ -115,20 +115,10 @@ export function klmove(
     }
 
     let motion = dependencies.random.ranf(75) - 25;
-    motion = cTrunc(
-      motion * klingon.avgdist * state.Param.movefac[behavior]!,
-    );
+    motion = cTrunc(motion * klingon.avgdist * state.Param.movefac[behavior]!);
 
-    let dx =
-      state.Ship.sectx -
-      klingon.x +
-      dependencies.random.ranf(3) -
-      1;
-    let dy =
-      state.Ship.secty -
-      klingon.y +
-      dependencies.random.ranf(3) -
-      1;
+    let dx = state.Ship.sectx - klingon.x + dependencies.random.ranf(3) - 1;
+    let dy = state.Ship.secty - klingon.y + dependencies.random.ranf(3) - 1;
     let bigger = dx;
     if (dy > bigger) bigger = dy;
     if (bigger === 0) bigger = 1;
@@ -148,12 +138,7 @@ export function klmove(
     for (; motion > 0; motion--) {
       let lookX = cTrunc(nextX + dx);
       let lookY = cTrunc(nextY + dy);
-      if (
-        lookX < 0 ||
-        lookX >= NSECTS ||
-        lookY < 0 ||
-        lookY >= NSECTS
-      ) {
+      if (lookX < 0 || lookX >= NSECTS || lookY < 0 || lookY >= NSECTS) {
         const destination = escapedQuadrant(state, lookX, lookY);
         if (!destination) {
           break;
@@ -168,8 +153,7 @@ export function klmove(
         state.Sect[klingon.x]![klingon.y] = EMPTY;
         state.Quad[destination.x]![destination.y]!.klings++;
         state.Etc.nkling--;
-        state.Etc.klingon[index] =
-          state.Etc.klingon[state.Etc.nkling]!;
+        state.Etc.klingon[index] = state.Etc.klingon[state.Etc.nkling]!;
         state.Quad[state.Ship.quadx]![state.Ship.quady]!.klings--;
         klingon = undefined;
         break;

@@ -21,7 +21,12 @@ test("selectklingon and capture record requests and take capped captives", () =>
   const state = createGameState();
   state.Etc.nkling = 2;
   state.Etc.klingon[1] = {
-    x: 3, y: 4, power: 10, dist: 1, avgdist: 1, srndreq: 0,
+    x: 3,
+    y: 4,
+    power: 10,
+    dist: 1,
+    avgdist: 1,
+    srndreq: 0,
   };
   state.Param.klingpwr = 100;
   state.Param.srndrprob = 1;
@@ -89,10 +94,7 @@ test("abandon rejects Queene, damaged shuttle, and inadequate exchange", () => {
   const state = createGameState();
   state.Ship.ship = QUEENE;
   let output = "";
-  abandon(
-    state,
-    abandonDependencies({ write: (text) => (output += text) }),
-  );
+  abandon(state, abandonDependencies({ write: (text) => (output += text) }));
   assert.ok(output.includes("may not abandon"));
   state.Ship.ship = "E";
   const out: number[] = [];

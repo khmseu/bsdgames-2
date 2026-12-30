@@ -12,14 +12,9 @@ function cInt(value: number): number {
 }
 
 /** Print the original score components and return their long integer total. */
-export function score(
-  state: GameState,
-  write: (text: string) => void,
-): number {
+export function score(state: GameState, write: (text: string) => void): number {
   write("\n*** Your score:\n");
-  let component = cInt(
-    (state.Param.klingpwr / 4) * state.Game.killk,
-  );
+  let component = cInt((state.Param.klingpwr / 4) * state.Game.killk);
   let total = component;
   if (component !== 0) {
     write(

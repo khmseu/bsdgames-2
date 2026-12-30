@@ -37,9 +37,7 @@ export function compkldist(state: GameState, newQuadrant: boolean): void {
     const dx = state.Ship.sectx - klingon.x;
     const dy = state.Ship.secty - klingon.y;
     const distance = Math.sqrt(dx * dx + dy * dy);
-    klingon.avgdist = newQuadrant
-      ? distance
-      : 0.5 * (klingon.dist + distance);
+    klingon.avgdist = newQuadrant ? distance : 0.5 * (klingon.dist + distance);
     klingon.dist = distance;
   }
 

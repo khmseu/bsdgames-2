@@ -29,7 +29,12 @@ export interface ComputerDependencies {
 export type ComputerRequest =
   | { type: "chart" }
   | { type: "trajectory" }
-  | { type: "course"; quadrant?: { x: number; y: number }; sector: { x: number; y: number }; move: boolean }
+  | {
+      type: "course";
+      quadrant?: { x: number; y: number };
+      sector: { x: number; y: number };
+      move: boolean;
+    }
   | { type: "score" }
   | { type: "pheff"; range: number }
   | { type: "warpcost"; distance: number; warp?: number }
@@ -99,9 +104,7 @@ export function computer(
           }
           const quadrant = state.Quad[x]![y]!;
           if (quadrant.scanned >= 1000) {
-            dependencies.write(
-              quadrant.scanned > 1000 ? ".1. " : "/// ",
-            );
+            dependencies.write(quadrant.scanned > 1000 ? ".1. " : "/// ");
           } else if (quadrant.scanned < 0) {
             dependencies.write("... ");
           } else {
@@ -122,9 +125,7 @@ export function computer(
       }
       for (let index = 0; index < state.Etc.nkling; index++) {
         const klingon = state.Etc.klingon[index]!;
-        dependencies.write(
-          `Klingon at ${klingon.x},${klingon.y}`,
-        );
+        dependencies.write(`Klingon at ${klingon.x},${klingon.y}`);
         const { course, distance } = kalc(
           state,
           state.Ship.quadx,
@@ -185,13 +186,12 @@ export function computer(
       break;
     case "warpcost": {
       if (request.distance < 0) break;
-      const factor = request.warp && request.warp > 0
-        ? request.warp
-        : state.Ship.warp;
-      const cost =
-        (request.distance + 0.05) * factor * factor * factor;
+      const factor =
+        request.warp && request.warp > 0 ? request.warp : state.Ship.warp;
+      const cost = (request.distance + 0.05) * factor * factor * factor;
       const integerCost = Math.trunc(cost);
-      const time = state.Param.warptime * request.distance / (factor * factor);
+      const time =
+        (state.Param.warptime * request.distance) / (factor * factor);
       dependencies.write(
         `Warp ${factor.toFixed(2)} distance ${request.distance.toFixed(2)} cost ${time.toFixed(2)} stardates ${integerCost} (${integerCost * 2} w/ shlds up) units\n`,
       );

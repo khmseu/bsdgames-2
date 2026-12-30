@@ -48,10 +48,7 @@ function cTrunc(value: number): number {
 export function randcourse(
   state: GameState,
   torpedoNumber: number,
-  dependencies: Pick<
-    TorpedoDependencies,
-    "random" | "write" | "damage"
-  >,
+  dependencies: Pick<TorpedoDependencies, "random" | "write" | "damage">,
 ): number {
   let deviation = cTrunc(
     (dependencies.random.franf() + dependencies.random.franf() - 1) * 20,
@@ -99,7 +96,9 @@ function renderTrack(
   if (torpedoNumber > 0) {
     dependencies.write(`, torpedo number ${torpedoNumber}`);
   }
-  dependencies.write(`:\n${x.toFixed(1).padStart(6)}\t${y.toFixed(1).padStart(4)}\n`);
+  dependencies.write(
+    `:\n${x.toFixed(1).padStart(6)}\t${y.toFixed(1).padStart(4)}\n`,
+  );
 
   while (true) {
     x += dx;
@@ -185,10 +184,7 @@ export function torped(
     burst = 0;
   }
   if (burst) {
-    if (
-      request.burstAngle === undefined ||
-      request.burstAngle <= 0
-    ) {
+    if (request.burstAngle === undefined || request.burstAngle <= 0) {
       return;
     }
     if (request.burstAngle > 15) {

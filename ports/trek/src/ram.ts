@@ -43,9 +43,7 @@ export function ram(
 
   switch (collision) {
     case KLINGON:
-      dependencies.write(
-        `${state.Ship.shipname} rams Klingon at ${x},${y}\n`,
-      );
+      dependencies.write(`${state.Ship.shipname} rams Klingon at ${x},${y}\n`);
       dependencies.killKlingon(x, y);
       break;
     case STAR:
@@ -84,8 +82,7 @@ export function ram(
     }
     dependencies.damage(
       device,
-      (2.5 * (dependencies.random.franf() + dependencies.random.franf()) +
-        1) *
+      (2.5 * (dependencies.random.franf() + dependencies.random.franf()) + 1) *
         state.Param.damfac[device]!,
     );
   }

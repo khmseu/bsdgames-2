@@ -51,17 +51,15 @@ test("impulse handles dock, damage, warnings, and actual distance energy", () =>
 
   state.Ship.cond = 0;
   const reported: number[] = [];
-  impulse(
-    state,
-    { ...base, damaged: (device) => device === IMPULSE, out: (d) => reported.push(d) },
-  );
+  impulse(state, {
+    ...base,
+    damaged: (device) => device === IMPULSE,
+    out: (d) => reported.push(d),
+  });
   assert.deepEqual(reported, [IMPULSE]);
 
   output.length = 0;
-  impulse(
-    state,
-    { ...base, confirm: () => true, move: () => 0.5 },
-  );
+  impulse(state, { ...base, confirm: () => true, move: () => 0.5 });
   assert.equal(state.Ship.energy, 75.25);
   assert.deepEqual(output, [
     "Scotty: That would consume 120% of our remaining energy.\n",
@@ -75,7 +73,13 @@ test("warp handles dock and damaged warp drive exits", () => {
   const state = createGameState();
   state.Ship.cond = DOCKED;
   const output: string[] = [];
-  warp(state, 0, 0, 1, warpDependencies({ write: (text) => output.push(text) }));
+  warp(
+    state,
+    0,
+    0,
+    1,
+    warpDependencies({ write: (text) => output.push(text) }),
+  );
   assert.equal(output[0], "Enterprise is docked\n");
 
   state.Ship.cond = 0;

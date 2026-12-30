@@ -24,9 +24,10 @@ rights reserved. Distributed under the BSD terms reproduced in
 
 by
 
-   Eric Allman<br>
-   University of California
-   Berkeley
+Eric Allman
+
+University of California
+Berkeley
 
 ## Introduction
 
@@ -82,7 +83,7 @@ Klingons generally cannot hit you if you don’t consume anything (e.g., time or
 
 - **Consumes:** nothing
 
-The short range scan gives you a picture of the quadrant you are in, and (if you say "yes") a status report which tells you a whole bunch of interesting stuff. You can get a status report alone by using the *status* command. An example follows:
+The short range scan gives you a picture of the quadrant you are in, and (if you say "yes") a status report which tells you a whole bunch of interesting stuff. You can get a status report alone by using the _status_ command. An example follows:
 
 ```text
 Short range sensor scan
@@ -104,15 +105,15 @@ Distressed Starsystem Marcus XII
 
 The cast of characters is as follows:
 
-| Symbol | Meaning |
-|---|---|
-| E | the hero |
-| K | the villain |
-| \# | the starbase |
-| \* | stars |
-| @ | inhabited starsystem |
-| . | empty space |
-|  | a black hole |
+| Symbol | Meaning              |
+| ------ | -------------------- |
+| E      | the hero             |
+| K      | the villain          |
+| \#     | the starbase         |
+| \*     | stars                |
+| @      | inhabited starsystem |
+| .      | empty space          |
+|        | a black hole         |
 
 The name of the starsystem is listed underneath the short range scan. The word "distressed", if present, means that the starsystem is under attack.
 
@@ -138,7 +139,7 @@ CLOAKED -- the cloaking device is activated
 
 - **Position** — Your current quadrant and sector.
 
-- **Warp Factor** — The speed you will move at when you move under warp power (with the *move* command).
+- **Warp Factor** — The speed you will move at when you move under warp power (with the _move_ command).
 
 - **Total Energy** — Your energy reserves. If they drop to zero, you die. Energy regenerates, but the higher the skill of the game, the slower it regenerates.
 
@@ -200,7 +201,7 @@ A damage report tells you what devices are damaged and how long it will take to 
 - **Full Command:** warp factor
 - **Consumes:** nothing
 
-The warp factor tells the speed of your starship when you move under warp power (with the *move* command). The higher the warp factor, the faster you go, and the more energy you use.
+The warp factor tells the speed of your starship when you move under warp power (with the _move_ command). The higher the warp factor, the faster you go, and the more energy you use.
 
 The minimum warp factor is 1.0 and the maximum is 10.0. At speeds above warp 6 there is danger of the warp engines being damaged. The probability of this increases at higher warp speeds. Above warp 9.0 there is a chance of entering a time warp.
 
@@ -431,29 +432,29 @@ You will be promoted if you play very well. You will never get a promotion if yo
 
 ## Command summary
 
-| Command | Requires | Consumes |
-|---|---|---|
-| `abandon` | shuttlecraft, transporter | — |
-| `capture` | subspace radio | time |
-| `cloak up/down` | cloaking device | energy |
-| `computer request; ...` | computer | — |
-| `damages` | — | — |
-| `destruct` | computer | — |
-| `dock` | — | — |
-| `help` | subspace radio | — |
-| `impulse course distance` | impulse engines, computer, SINS | time, energy |
-| `lrscan` | L.R. sensors | — |
-| `move course distance` | warp engines, computer, SINS | time, energy |
-| `phasers automatic amount` | phasers, computer | energy |
-| `phasers manual amt1 course1 spread1 ...` | phasers | energy |
-| `torpedo course [yes/no] [angle]` | torpedo tubes | torpedoes |
-| `ram course distance` | warp engines, computer, SINS | time, energy |
-| `rest time` | — | time |
-| `shell` | — | — |
-| `shields up/down` | shields | energy |
-| `srscan [yes/no]` | S.R. sensors | — |
-| `status` | — | — |
-| `terminate yes/no` | — | — |
-| `undock` | — | — |
-| `visual course` | — | time |
-| `warp warp_factor` | — | — |
+| Command                                   | Requires                        | Consumes     |
+| ----------------------------------------- | ------------------------------- | ------------ |
+| `abandon`                                 | shuttlecraft, transporter       | —            |
+| `capture`                                 | subspace radio                  | time         |
+| `cloak up/down`                           | cloaking device                 | energy       |
+| `computer request; ...`                   | computer                        | —            |
+| `damages`                                 | —                               | —            |
+| `destruct`                                | computer                        | —            |
+| `dock`                                    | —                               | —            |
+| `help`                                    | subspace radio                  | —            |
+| `impulse course distance`                 | impulse engines, computer, SINS | time, energy |
+| `lrscan`                                  | L.R. sensors                    | —            |
+| `move course distance`                    | warp engines, computer, SINS    | time, energy |
+| `phasers automatic amount`                | phasers, computer               | energy       |
+| `phasers manual amt1 course1 spread1 ...` | phasers                         | energy       |
+| `torpedo course [yes/no] [angle]`         | torpedo tubes                   | torpedoes    |
+| `ram course distance`                     | warp engines, computer, SINS    | time, energy |
+| `rest time`                               | —                               | time         |
+| `shell`                                   | —                               | —            |
+| `shields up/down`                         | shields                         | energy       |
+| `srscan [yes/no]`                         | S.R. sensors                    | —            |
+| `status`                                  | —                               | —            |
+| `terminate yes/no`                        | —                               | —            |
+| `undock`                                  | —                               | —            |
+| `visual course`                           | —                               | time         |
+| `warp warp_factor`                        | —                               | —            |

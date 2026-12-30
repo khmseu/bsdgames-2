@@ -86,7 +86,10 @@ test("initquad populates every original object type and raises condition red", (
   assert.deepEqual(shieldCalls, [1]);
   assert.equal(state.Move.newquad, 1);
   assert.equal(state.Sect[0]![0], ENTERPRISE);
-  assert.equal(state.Etc.klingon.slice(0, 2).every(({ power }) => power === 250), true);
+  assert.equal(
+    state.Etc.klingon.slice(0, 2).every(({ power }) => power === 250),
+    true,
+  );
   const all = state.Sect.flat();
   assert.equal(all.filter((symbol) => symbol === KLINGON).length, 2);
   assert.equal(all.filter((symbol) => symbol === BASE).length, 1);

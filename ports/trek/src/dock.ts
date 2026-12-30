@@ -20,19 +20,11 @@ export interface DockDependencies {
 }
 
 function adjacentToBase(state: GameState): boolean {
-  for (
-    let x = state.Ship.sectx - 1;
-    x <= state.Ship.sectx + 1;
-    x++
-  ) {
+  for (let x = state.Ship.sectx - 1; x <= state.Ship.sectx + 1; x++) {
     if (x < 0 || x >= NSECTS) {
       continue;
     }
-    for (
-      let y = state.Ship.secty - 1;
-      y <= state.Ship.secty + 1;
-      y++
-    ) {
+    for (let y = state.Ship.secty - 1; y <= state.Ship.secty + 1; y++) {
       if (y < 0 || y >= NSECTS) {
         continue;
       }
@@ -49,10 +41,7 @@ function adjacentToBase(state: GameState): boolean {
  * defenses, reset navigation, deliver radio messages, and shorten repairs.
  * Captives affect the score at this transfer time, not when originally taken.
  */
-export function dock(
-  state: GameState,
-  dependencies: DockDependencies,
-): void {
+export function dock(state: GameState, dependencies: DockDependencies): void {
   if (state.Ship.cond === DOCKED) {
     dependencies.write("Chekov: But captain, we are already docked\n");
     return;
@@ -93,10 +82,7 @@ export function dock(
 }
 
 /** Leave a starbase and reverse the docked repair-time acceleration. */
-export function undock(
-  state: GameState,
-  write: (text: string) => void,
-): void {
+export function undock(state: GameState, write: (text: string) => void): void {
   if (state.Ship.cond !== DOCKED) {
     write("Sulu: Pardon me captain, but we are not docked.\n");
     return;

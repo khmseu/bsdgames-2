@@ -41,9 +41,7 @@ export function visual(
     const y = state.Ship.secty + dy;
     positions.push([x, y]);
     symbols.push(
-      x < 0 || x >= NSECTS || y < 0 || y >= NSECTS
-        ? "?"
-        : state.Sect[x]![y]!,
+      x < 0 || x >= NSECTS || y < 0 || y >= NSECTS ? "?" : state.Sect[x]![y]!,
     );
   }
 

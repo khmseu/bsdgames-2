@@ -18,7 +18,10 @@ test("damage ignores non-positive repair time", () => {
   damage(state, WARP, 0, { write: (text) => output.push(text) });
   damage(state, WARP, -1, { write: (text) => output.push(text) });
 
-  assert.equal(state.Event.some((event) => event.evcode === E_FIXDV), false);
+  assert.equal(
+    state.Event.some((event) => event.evcode === E_FIXDV),
+    false,
+  );
   assert.deepEqual(output, []);
 });
 

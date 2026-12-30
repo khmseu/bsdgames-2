@@ -72,12 +72,12 @@ export function snova(
   let quadrant: Quadrant;
 
   if (starX < 0) {
-    ({ x: quadrantX, y: quadrantY, quadrant } =
-      chooseQuadrant(state, dependencies.random));
-    if (
-      state.Ship.quadx === quadrantX &&
-      state.Ship.quady === quadrantY
-    ) {
+    ({
+      x: quadrantX,
+      y: quadrantY,
+      quadrant,
+    } = chooseQuadrant(state, dependencies.random));
+    if (state.Ship.quadx === quadrantX && state.Ship.quady === quadrantY) {
       ({ x: sectorX, y: sectorY } = chooseLocalStar(
         state,
         quadrant,

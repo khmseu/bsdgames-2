@@ -6,12 +6,7 @@
 
 import { damaged } from "./damaged.js";
 import { reschedule, schedule } from "./schedule.js";
-import {
-  DEVICES,
-  DOCKED,
-  E_FIXDV,
-  type GameState,
-} from "./trek.js";
+import { DEVICES, DOCKED, E_FIXDV, type GameState } from "./trek.js";
 
 export interface DamageDependencies {
   write(text: string): void;

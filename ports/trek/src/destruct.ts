@@ -48,22 +48,18 @@ export function destruct(
     dependencies.write("Self destruct sequence aborted\n");
     return;
   }
-  dependencies.write(
-    "Password verified; self destruct sequence continues:\n",
-  );
+  dependencies.write("Password verified; self destruct sequence continues:\n");
   dependencies.pause(2);
   for (let count = 5; count >= 0; count--) {
     dependencies.pause(1);
     dependencies.write(`${"   ".repeat(5 - count)}${count}\n`);
   }
   dependencies.pause(2);
-  dependencies.write(
-    `\u001a\f***** ${state.Ship.shipname} destroyed *****\n`,
-  );
+  dependencies.write(`\u001a\f***** ${state.Ship.shipname} destroyed *****\n`);
   state.Game.killed = true;
   const blast = 20 * state.Ship.energy;
   state.Game.deaths += state.Ship.crew;
-  for (let index = 0; index < state.Etc.nkling; ) {
+  for (let index = 0; index < state.Etc.nkling;) {
     const klingon = state.Etc.klingon[index]!;
     if (klingon.power * klingon.dist <= blast) {
       dependencies.killKlingon(klingon.x, klingon.y);

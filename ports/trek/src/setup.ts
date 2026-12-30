@@ -81,7 +81,7 @@ function configureParameters(
   state.Game.skill = options.skill;
   state.Game.tourn = options.password === "tournament";
   state.Game.passwd = state.Game.tourn
-    ? options.tournamentCode ?? ""
+    ? (options.tournamentCode ?? "")
     : options.password;
   const random = state.Game.tourn
     ? seed(tournamentSeed(state.Game.passwd))
@@ -92,8 +92,7 @@ function configureParameters(
   state.Param.time = state.Now.time = 6 * options.length + 2;
   const skill = options.skill;
   const length = options.length;
-  let klingons =
-    skill * length * 3.5 * (random.franf() + 0.75);
+  let klingons = skill * length * 3.5 * (random.franf() + 0.75);
   klingons = Math.trunc(klingons);
   if (klingons < skill * length * 5) {
     klingons = skill * length * 5;
@@ -108,8 +107,7 @@ function configureParameters(
   state.Param.shield = state.Ship.shield = 1500;
   state.Param.resource = state.Now.resource =
     state.Param.klings * state.Param.time;
-  state.Param.reserves = state.Ship.reserves =
-    (6 - skill) * 2;
+  state.Param.reserves = state.Ship.reserves = (6 - skill) * 2;
   state.Param.crew = state.Ship.crew = 387;
   state.Param.brigfree = state.Ship.brigfree = 400;
   state.Ship.shldup = true;
@@ -119,13 +117,13 @@ function configureParameters(
   state.Ship.warp3 = 125;
   state.Ship.sinsbad = false;
   state.Ship.cloaked = false;
-  state.Param.date = state.Now.date =
-    (random.ranf(20) + 20) * 100;
+  state.Param.date = state.Now.date = (random.ranf(20) + 20) * 100;
 
   const damageFactor = Math.log(skill + 0.5);
   for (let device = 0; device < NDEV; device++) {
-    state.Param.damfac[device] =
-      DEVICES[device]!.name.startsWith("*") ? 0 : damageFactor;
+    state.Param.damfac[device] = DEVICES[device]!.name.startsWith("*")
+      ? 0
+      : damageFactor;
   }
   state.Param.damprob[WARP] = 70;
   state.Param.damprob[SRSCAN] = 110;
@@ -154,8 +152,7 @@ function configureParameters(
   state.Param.warptime = 10;
   state.Param.stopengy = 50;
   state.Param.shupengy = 40;
-  state.Param.klingpwr =
-    100 + 150 * skill + (skill >= 6 ? 150 : 0);
+  state.Param.klingpwr = 100 + 150 * skill + (skill >= 6 ? 150 : 0);
   state.Param.phasfac = 0.8;
   state.Param.hitfac = 0.5;
   state.Param.klingcrew = 200;
@@ -200,24 +197,8 @@ function initializeGalaxy(state: GameState, random: Random): void {
   }
   state.Now.eventptr.fill(null);
   const eventDependencies = { random, write: () => undefined };
-  xsched(
-    state,
-    E_SNOVA,
-    1,
-    0,
-    0,
-    0,
-    eventDependencies,
-  );
-  xsched(
-    state,
-    E_LRTB,
-    state.Param.klings,
-    0,
-    0,
-    0,
-    eventDependencies,
-  );
+  xsched(state, E_SNOVA, 1, 0, 0, 0, eventDependencies);
+  xsched(state, E_LRTB, state.Param.klings, 0, 0, 0, eventDependencies);
   xsched(state, E_KATSB, 1, 0, 0, 0, eventDependencies);
   xsched(state, E_ISSUE, 1, 0, 0, 0, eventDependencies);
   xsched(state, E_SNAP, 1, 0, 0, 0, eventDependencies);
@@ -276,7 +257,7 @@ function initializeGalaxy(state: GameState, random: Random): void {
     }
   }
 
-  for (let remaining = state.Param.klings; remaining > 0; ) {
+  for (let remaining = state.Param.klings; remaining > 0;) {
     // Distribute Klingons in small groups without exceeding a quadrant limit.
     let group = random.ranf(4) + 1;
     if (group > remaining) group = remaining;
@@ -285,9 +266,7 @@ function initializeGalaxy(state: GameState, random: Random): void {
     do {
       x = random.ranf(NQUADS);
       y = random.ranf(NQUADS);
-    } while (
-      state.Quad[x]![y]!.klings + group > MAXKLQUAD
-    );
+    } while (state.Quad[x]![y]!.klings + group > MAXKLQUAD);
     state.Quad[x]![y]!.klings += group;
     remaining -= group;
   }
@@ -314,9 +293,7 @@ export function setup(
   dependencies.write(
     `${state.Param.bases} starbase${state.Param.bases > 1 ? "s" : ""}`,
   );
-  dependencies.write(
-    ` at ${state.Now.base[0]!.x},${state.Now.base[0]!.y}`,
-  );
+  dependencies.write(` at ${state.Now.base[0]!.x},${state.Now.base[0]!.y}`);
   for (let index = 1; index < state.Param.bases; index++) {
     dependencies.write(
       `, ${state.Now.base[index]!.x},${state.Now.base[index]!.y}`,

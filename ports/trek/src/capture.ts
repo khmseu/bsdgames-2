@@ -20,8 +20,7 @@ export interface CaptureDependencies {
  * crude; the original notes that a captain-selected target would be possible.
  */
 export function selectklingon(state: GameState, random: Random): Klingon {
-  const index =
-    state.Etc.nkling < 2 ? 0 : random.ranf(state.Etc.nkling);
+  const index = state.Etc.nkling < 2 ? 0 : random.ranf(state.Etc.nkling);
   const klingon = state.Etc.klingon[index];
   if (!klingon) throw new Error("No Klingon is available for capture");
   return klingon;
@@ -54,17 +53,15 @@ export function capture(
   state.Move.time = 0.05;
   klingon.srndreq++;
   const probability =
-    (state.Param.klingpwr * state.Ship.energy) /
-    (klingon.power * state.Etc.nkling) *
+    ((state.Param.klingpwr * state.Ship.energy) /
+      (klingon.power * state.Etc.nkling)) *
     state.Param.srndrprob;
   const chance = Math.trunc(probability);
   if (state.Trace !== 0) {
     dependencies.write(`Prob = ${chance} (${probability.toFixed(4)})\n`);
   }
   if (chance > dependencies.random.ranf(100)) {
-    dependencies.write(
-      `Klingon at ${klingon.x},${klingon.y} surrenders\n`,
-    );
+    dependencies.write(`Klingon at ${klingon.x},${klingon.y} surrenders\n`);
     let captives = dependencies.random.ranf(state.Param.klingcrew);
     if (captives > 0) {
       dependencies.write(

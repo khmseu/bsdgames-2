@@ -64,10 +64,7 @@ test("computer trajectory checks scanners and prints each calculation", () => {
     { type: "trajectory" },
     dependencies({ write: (text) => output.push(text) }),
   );
-  assert.match(
-    output.join(""),
-    /Klingon at 3,4: course \d+  dist \d+\.\d{3}/,
-  );
+  assert.match(output.join(""), /Klingon at 3,4: course \d+  dist \d+\.\d{3}/);
 
   output.length = 0;
   computer(
@@ -87,11 +84,7 @@ test("computer calculates costs and rejects negative range", () => {
   state.Param.warptime = 10;
   const output: string[] = [];
   const writer = (text: string) => output.push(text);
-  computer(
-    state,
-    { type: "pheff", range: 1 },
-    dependencies({ write: writer }),
-  );
+  computer(state, { type: "pheff", range: 1 }, dependencies({ write: writer }));
   computer(
     state,
     { type: "warpcost", distance: 2 },
@@ -139,9 +132,7 @@ test("computer course supports movement and distress list visibility", () => {
     dependencies({ write: (text) => output.push(text) }),
   );
   assert.ok(
-    output.join("").includes(
-      "Klingon is attacking starbase in quadrant 2,3",
-    ),
+    output.join("").includes("Klingon is attacking starbase in quadrant 2,3"),
   );
   assert.ok(!output.join("").includes("Canopus"));
 });

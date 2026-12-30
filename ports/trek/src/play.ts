@@ -72,7 +72,8 @@ export async function playTurn(
   const command = (await dependencies.readCommand()).trim();
   const match = resolveCommand(command);
   if (!match) {
-    if (command === "?") dependencies.invalidCommand(dependencies.listCommands());
+    if (command === "?")
+      dependencies.invalidCommand(dependencies.listCommands());
     else dependencies.invalidCommand(command);
     return false;
   }

@@ -58,11 +58,9 @@ export function move(
 
   let angle = course * 0.0174532925;
   if (dependencies.damaged(SINS)) {
-    angle +=
-      state.Param.navigcrud[1]! * (dependencies.random.franf() - 0.5);
+    angle += state.Param.navigcrud[1]! * (dependencies.random.franf() - 0.5);
   } else if (state.Ship.sinsbad) {
-    angle +=
-      state.Param.navigcrud[0]! * (dependencies.random.franf() - 0.5);
+    angle += state.Param.navigcrud[0]! * (dependencies.random.franf() - 0.5);
   }
 
   let dx = -Math.cos(angle);
@@ -120,14 +118,10 @@ export function move(
         state.Ship.quadx * NSECTS + state.Ship.sectx + dx * stepDistance;
       const absoluteY =
         state.Ship.quady * NSECTS + state.Ship.secty + dy * stepDistance;
-      sectorX =
-        absoluteX < 0 ? -1 : trunc(absoluteX + 0.5);
-      sectorY =
-        absoluteY < 0 ? -1 : trunc(absoluteY + 0.5);
+      sectorX = absoluteX < 0 ? -1 : trunc(absoluteX + 0.5);
+      sectorY = absoluteY < 0 ? -1 : trunc(absoluteY + 0.5);
       if (state.Trace !== 0) {
-        dependencies.write(
-          `New quad: ix = ${sectorX}, iy = ${sectorY}\n`,
-        );
+        dependencies.write(`New quad: ix = ${sectorX}, iy = ${sectorY}\n`);
       }
 
       state.Ship.sectx = trunc(x);

@@ -25,7 +25,13 @@ import { dumpgame, restartgame } from "./dumpgame.js";
 import { dumpme } from "./dumpme.js";
 import { dumpssradio } from "./dumpssradio.js";
 import { events } from "./events.js";
-import { getcodpar, getfltpar, getintpar, getynpar, splitParameters } from "./getpar.js";
+import {
+  getcodpar,
+  getfltpar,
+  getintpar,
+  getynpar,
+  splitParameters,
+} from "./getpar.js";
 import { help } from "./help.js";
 import { impulse } from "./impulse.js";
 import { initquad, sector } from "./initquad.js";
@@ -110,13 +116,15 @@ class Runtime {
 
   private async integer(label: string): Promise<number | undefined> {
     const value = getintpar(await this.prompt(label));
-    if (value === undefined) this.write("invalid input; please enter an integer\n");
+    if (value === undefined)
+      this.write("invalid input; please enter an integer\n");
     return value;
   }
 
   private async floating(label: string): Promise<number | undefined> {
     const value = getfltpar(await this.prompt(label));
-    if (value === undefined) this.write("invalid input; please enter a number\n");
+    if (value === undefined)
+      this.write("invalid input; please enter a number\n");
     return value;
   }
 
@@ -160,8 +168,7 @@ class Runtime {
   private killSystem = (x: number, y: number, flag: number) =>
     kills(this.state, x, y, flag, {
       write: this.write,
-      systemname: (qx, qy) =>
-        systemname(this.state, this.state.Quad[qx]![qy]!),
+      systemname: (qx, qy) => systemname(this.state, this.state.Quad[qx]![qy]!),
     });
   private dumpRadio = () =>
     dumpssradio(
@@ -246,12 +253,7 @@ class Runtime {
       killBase: this.killB,
       lose: this.lose,
     });
-  private move = (
-    flag: number,
-    course: number,
-    time: number,
-    speed: number,
-  ) =>
+  private move = (flag: number, course: number, time: number, speed: number) =>
     move(this.state, flag, course, time, speed, {
       random: this.random,
       write: this.write,
@@ -309,7 +311,8 @@ class Runtime {
     const course = await this.integer("Course");
     if (course === undefined || course < 0 || course > 360) return undefined;
     const distance = await this.floating("Distance");
-    if (distance === undefined || distance <= 0 || distance > 15) return undefined;
+    if (distance === undefined || distance <= 0 || distance > 15)
+      return undefined;
     return { course, distance };
   }
 
@@ -375,10 +378,13 @@ class Runtime {
   }
 
   private async commandPhaser(): Promise<void> {
-    const mode = getcodpar((await this.prompt("Manual or automatic")).toLowerCase(), [
-      { abbreviation: "m", full: "anual", value: "manual" as const },
-      { abbreviation: "a", full: "utomatic", value: "automatic" as const },
-    ])?.value;
+    const mode = getcodpar(
+      (await this.prompt("Manual or automatic")).toLowerCase(),
+      [
+        { abbreviation: "m", full: "anual", value: "manual" as const },
+        { abbreviation: "a", full: "utomatic", value: "automatic" as const },
+      ],
+    )?.value;
     if (mode === "automatic") {
       const units = await this.integer("Units to fire");
       if (units !== undefined) {
@@ -388,7 +394,9 @@ class Runtime {
     }
     const banks: PhaserBank[] = [];
     for (let index = 0; index < 6; index++) {
-      this.write(`${this.state.Ship.energy} units available\n\nBank ${index}:\n`);
+      this.write(
+        `${this.state.Ship.energy} units available\n\nBank ${index}:\n`,
+      );
       const units = await this.integer("units");
       if (units === undefined || units === 0) break;
       const course = await this.integer("course");
@@ -417,12 +425,22 @@ class Runtime {
       let request: ComputerRequest | undefined;
       switch (type) {
         case "?":
-          this.write("chart trajectory course move score pheff warpcost impcost distresslist\n");
+          this.write(
+            "chart trajectory course move score pheff warpcost impcost distresslist\n",
+          );
           continue;
-        case "chart": request = { type: "chart" }; break;
-        case "trajectory": request = { type: "trajectory" }; break;
-        case "score": request = { type: "score" }; break;
-        case "distresslist": request = { type: "distresslist" }; break;
+        case "chart":
+          request = { type: "chart" };
+          break;
+        case "trajectory":
+          request = { type: "trajectory" };
+          break;
+        case "score":
+          request = { type: "score" };
+          break;
+        case "distresslist":
+          request = { type: "distresslist" };
+          break;
         case "pheff": {
           const range = await this.floating("range");
           if (range !== undefined) request = { type: "pheff", range };
@@ -431,7 +449,8 @@ class Runtime {
         case "warpcost": {
           const distance = await this.floating("distance");
           const factor = await this.floating("warp factor");
-          if (distance !== undefined) request = { type: "warpcost", distance, warp: factor };
+          if (distance !== undefined)
+            request = { type: "warpcost", distance, warp: factor };
           break;
         }
         case "impcost": {
@@ -445,7 +464,11 @@ class Runtime {
           const quadrantY = await this.integer("q-y");
           const sectorX = await this.integer("Sector");
           const sectorY = await this.integer("s-y");
-          if ([quadrantX, quadrantY, sectorX, sectorY].every((value) => value !== undefined)) {
+          if (
+            [quadrantX, quadrantY, sectorX, sectorY].every(
+              (value) => value !== undefined,
+            )
+          ) {
             request = {
               type: "course",
               quadrant: { x: quadrantX!, y: quadrantY! },
@@ -542,8 +565,7 @@ class Runtime {
           hasInlineSetting: () => false,
           lengthName: () => "",
           skillName: () => "",
-          systemname: (quadrant) =>
-            systemname(this.state, quadrant),
+          systemname: (quadrant) => systemname(this.state, quadrant),
           write: this.write,
         }),
       terminate: () => {
@@ -642,8 +664,7 @@ class Runtime {
                 hasInlineSetting: () => false,
                 lengthName: () => "",
                 skillName: () => "",
-                systemname: (quadrant) =>
-                  systemname(this.state, quadrant),
+                systemname: (quadrant) => systemname(this.state, quadrant),
                 write: this.write,
               }),
             attack: this.attack,
@@ -675,8 +696,8 @@ class Runtime {
                   killd(this.state, x, y, inform, this.write),
               }),
             listCommands: () =>
-              COMMAND_TABLE.map((entry) =>
-                `${entry.abbreviation}${entry.full}`,
+              COMMAND_TABLE.map(
+                (entry) => `${entry.abbreviation}${entry.full}`,
               ).join(" "),
             invalidCommand: (value) =>
               this.write(
@@ -701,6 +722,9 @@ export async function main(): Promise<void> {
   await new Runtime().run();
 }
 
-if (process.argv[1]?.endsWith("main.js") || process.argv[1]?.endsWith("main.ts")) {
+if (
+  process.argv[1]?.endsWith("main.js") ||
+  process.argv[1]?.endsWith("main.ts")
+) {
   await main();
 }

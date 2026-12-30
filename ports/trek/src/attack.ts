@@ -5,13 +5,7 @@
  */
 
 import type { Random } from "./ranf.js";
-import {
-  DOCKED,
-  L_DSTRYD,
-  SHIELD,
-  SRSCAN,
-  type GameState,
-} from "./trek.js";
+import { DOCKED, L_DSTRYD, SHIELD, SRSCAN, type GameState } from "./trek.js";
 
 export interface AttackDependencies {
   random: Random;
@@ -93,9 +87,7 @@ export function attack(
     // Compute the directional effectiveness and deplete attacker power.
     const dustFactor = 0.9 + 0.01 * dependencies.random.franf();
     let hit = cTrunc(
-      klingon.power *
-        dustFactor ** klingon.avgdist *
-        state.Param.hitfac,
+      klingon.power * dustFactor ** klingon.avgdist * state.Param.hitfac,
     );
     const oldPower = klingon.power;
     klingon.power = cTrunc(
@@ -162,9 +154,7 @@ export function attack(
 
   if (maxHit >= 200 || totalHit >= 500) {
     // Severe total or peak hits may produce casualties.
-    const casualties = cTrunc(
-      totalHit * 0.015 * dependencies.random.franf(),
-    );
+    const casualties = cTrunc(totalHit * 0.015 * dependencies.random.franf());
     if (casualties >= 2) {
       dependencies.write(
         `McCoy: we suffered ${casualties} casualties in that attack.\n`,

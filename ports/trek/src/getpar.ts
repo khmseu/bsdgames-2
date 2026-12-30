@@ -63,5 +63,8 @@ export function getynpar(input: string): boolean | undefined {
  * parsers may therefore consume later parameters without rescanning raw input.
  */
 export function splitParameters(line: string): string[] {
-  return line.trim().split(/[\s;]+/).filter(Boolean);
+  return line
+    .trim()
+    .split(/[\s;]+/)
+    .filter(Boolean);
 }

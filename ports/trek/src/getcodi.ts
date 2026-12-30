@@ -9,16 +9,16 @@ export interface CourseDistance {
   distance: number;
 }
 
-export type CourseDistanceInput = (
-  prompt: "Course" | "Distance",
-) => number;
+export type CourseDistanceInput = (prompt: "Course" | "Distance") => number;
 
 /**
  * Read course and distance for movement/computer commands.  A result is
  * returned only for course 0..360 and distance in the open/closed range
  * (0, 15]. Invalid input returns undefined so the caller drops the command.
  */
-export function getcodi(input: CourseDistanceInput): CourseDistance | undefined {
+export function getcodi(
+  input: CourseDistanceInput,
+): CourseDistance | undefined {
   const course = input("Course");
   if (course < 0 || course > 360) {
     return undefined;

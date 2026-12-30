@@ -35,7 +35,9 @@ test("getcodi rejects non-positive or excessive distance", () => {
 });
 
 test("getcodi preserves the original NaN comparison behavior", () => {
-  const result = getcodi((prompt) => (prompt === "Course" ? Number.NaN : Number.NaN));
+  const result = getcodi((prompt) =>
+    prompt === "Course" ? Number.NaN : Number.NaN,
+  );
 
   assert.ok(result);
   assert.ok(Number.isNaN(result.course));

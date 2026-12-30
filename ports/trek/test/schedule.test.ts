@@ -73,7 +73,7 @@ test("xsched and xresched use the original exponential delay", () => {
   state.Now.date = 100;
   state.Param.time = 40;
   state.Param.eventdly[E_ISSUE] = 0.25;
-  const expectedDelay = -0.25 * 40 * Math.log(0.5) / 2;
+  const expectedDelay = (-0.25 * 40 * Math.log(0.5)) / 2;
   const scheduler = dependencies();
 
   const event = xsched(state, E_ISSUE, 2, 1, 2, 3, scheduler);

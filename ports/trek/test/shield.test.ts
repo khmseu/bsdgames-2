@@ -91,11 +91,7 @@ test("cloaking skips Queene and damaged cloak control", () => {
   const state = createGameState();
   state.Ship.ship = QUEENE;
   const output: string[] = [];
-  shield(
-    state,
-    -1,
-    shieldDependencies({ write: (text) => output.push(text) }),
-  );
+  shield(state, -1, shieldDependencies({ write: (text) => output.push(text) }));
   assert.deepEqual(output, [
     "Ye Faire Queene does not have the cloaking device.\n",
   ]);
@@ -117,11 +113,7 @@ test("docked controls report down and inline settings are honored", () => {
   const state = createGameState();
   state.Ship.cond = DOCKED;
   const output: string[] = [];
-  shield(
-    state,
-    0,
-    shieldDependencies({ write: (text) => output.push(text) }),
-  );
+  shield(state, 0, shieldDependencies({ write: (text) => output.push(text) }));
   assert.equal(output[0], "Shields are down while docked\n");
 
   state.Ship.cond = 0;

@@ -33,10 +33,7 @@ export function shield(
   flag: number,
   dependencies: ShieldDependencies,
 ): void {
-  if (
-    flag > 0 &&
-    (state.Ship.shldup || dependencies.damaged(SRSCAN))
-  ) {
+  if (flag > 0 && (state.Ship.shldup || dependencies.damaged(SRSCAN))) {
     return;
   }
 

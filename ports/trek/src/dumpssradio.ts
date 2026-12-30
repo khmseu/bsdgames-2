@@ -35,9 +35,7 @@ export function dumpssradio(
     }
     switch (event.evcode & E_EVENT) {
       case E_KDESB:
-        write(
-          `Starbase in quadrant ${event.x},${event.y} is under attack\n`,
-        );
+        write(`Starbase in quadrant ${event.x},${event.y} is under attack\n`);
         restCancel = true;
         break;
       case E_ENSLV:

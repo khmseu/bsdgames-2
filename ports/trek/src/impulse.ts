@@ -4,11 +4,7 @@
  * See LICENSE for the BSD-3-Clause license terms.
  */
 
-import {
-  DOCKED,
-  IMPULSE,
-  type GameState,
-} from "./trek.js";
+import { DOCKED, IMPULSE, type GameState } from "./trek.js";
 
 export interface ImpulseDependencies {
   damaged(device: number): boolean;
@@ -29,9 +25,7 @@ export function impulse(
   dependencies: ImpulseDependencies,
 ): void {
   if (state.Ship.cond === DOCKED) {
-    dependencies.write(
-      "Scotty: Sorry captain, but we are still docked.\n",
-    );
+    dependencies.write("Scotty: Sorry captain, but we are still docked.\n");
     return;
   }
   if (dependencies.damaged(IMPULSE)) {

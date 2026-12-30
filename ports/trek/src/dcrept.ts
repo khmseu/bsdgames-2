@@ -4,12 +4,7 @@
  * See LICENSE for the BSD-3-Clause license terms.
  */
 
-import {
-  DEVICES,
-  DOCKED,
-  E_FIXDV,
-  type GameState,
-} from "./trek.js";
+import { DEVICES, DOCKED, E_FIXDV, type GameState } from "./trek.js";
 
 /**
  * Report pending device repair times, converting the remaining date into both
@@ -17,8 +12,7 @@ import {
  * list; docked and in-flight factors are reciprocals so exactly one is 1.0.
  */
 export function dcrept(state: GameState, write: (text: string) => void): void {
-  const m1 =
-    state.Ship.cond === DOCKED ? 1 / state.Param.dockfac : 1;
+  const m1 = state.Ship.cond === DOCKED ? 1 / state.Param.dockfac : 1;
   const m2 = state.Ship.cond === DOCKED ? 1 : state.Param.dockfac;
   let first = true;
 

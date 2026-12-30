@@ -21,7 +21,8 @@ test("autover reproduces the C routine's state changes and calls", () => {
       },
     },
     write: (text) => output.push(text),
-    warp: (flag, course, distance) => calls.push(["warp", flag, course, distance]),
+    warp: (flag, course, distance) =>
+      calls.push(["warp", flag, course, distance]),
     attack: (resting) => calls.push(["attack", resting]),
   });
 

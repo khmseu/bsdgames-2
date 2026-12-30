@@ -18,10 +18,7 @@ export interface WinDependencies {
  * Report victory and score, apply the deliberately unusual promotion rule,
  * then transfer control to the next-game prompt.
  */
-export function win(
-  state: GameState,
-  dependencies: WinDependencies,
-): never {
+export function win(state: GameState, dependencies: WinDependencies): never {
   dependencies.pause(1);
   dependencies.write("\nCongratulations, you have saved the Federation\n");
   state.Move.endgame = 1;

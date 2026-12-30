@@ -77,10 +77,7 @@ export function killb(
   state: GameState,
   x: number,
   y: number,
-  dependencies: Pick<
-    KillDependencies,
-    "write" | "damaged" | "undock"
-  >,
+  dependencies: Pick<KillDependencies, "write" | "damaged" | "undock">,
 ): void {
   const quadrant = state.Quad[x]![y]!;
   if (quadrant.bases <= 0) return;
@@ -111,15 +108,9 @@ export function killb(
         `   quadrant ${x},${y} has been destroyed\n`,
     );
   } else {
-    schedule(
-      state,
-      E_KATSB | E_GHOST,
-      1e50,
-      x,
-      y,
-      0,
-      { write: dependencies.write },
-    );
+    schedule(state, E_KATSB | E_GHOST, 1e50, x, y, 0, {
+      write: dependencies.write,
+    });
   }
 }
 
@@ -135,14 +126,9 @@ export function kills(
   if (flag !== 0) {
     quadrant = state.Quad[state.Ship.quadx]![state.Ship.quady]!;
     state.Sect[x]![y] = EMPTY;
-    const name = dependencies.systemname(
-      state.Ship.quadx,
-      state.Ship.quady,
-    );
+    const name = dependencies.systemname(state.Ship.quadx, state.Ship.quady);
     if (name === undefined) return;
-    dependencies.write(
-      `Inhabited starsystem ${name} at ${x},${y} destroyed\n`,
-    );
+    dependencies.write(`Inhabited starsystem ${name} at ${x},${y} destroyed\n`);
     if (flag < 0) state.Game.killinhab++;
   } else {
     quadrant = state.Quad[x]![y]!;

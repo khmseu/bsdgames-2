@@ -2,9 +2,11 @@
 
 > Converted from the original BSD manual-page source. Copyright (c) 1980,
 > 1993, The Regents of the University of California. All rights reserved.
+
 ## Name
- trek
- trekkie game
+
+trek
+trekkie game
 
 ## Synopsis
 
@@ -15,7 +17,7 @@ trek [[-a] file]
 ## Description
 
 `trek` is a game of space glory and war. Below is a summary of commands. For
-complete documentation, see *Trek* by Eric Allman.
+complete documentation, see _Trek_ by Eric Allman.
 
 If a filename is given, a log of the game is written onto that file. If the
 `-a` flag is given before the filename, that file is appended to, not
@@ -65,7 +67,7 @@ Eric Allman
 
 ## See also
 
-The complete documentation, *Trek* by Eric Allman, is available in
+The complete documentation, _Trek_ by Eric Allman, is available in
 [`trek.md`](trek.md).
 
 The original BSD manual source is retained as [`trek.6`](trek.6).

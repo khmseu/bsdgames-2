@@ -174,15 +174,7 @@ export function events(
   const initialDate = state.Now.date;
   if (state.Move.time > 0.5 && state.Move.resting) {
     // Long rests create an attack event every half stardate.
-    schedule(
-      state,
-      E_ATTACK,
-      0.5,
-      0,
-      0,
-      0,
-      scheduleTrace(state, dependencies),
-    );
+    schedule(state, E_ATTACK, 0.5, 0, 0, 0, scheduleTrace(state, dependencies));
   }
 
   while (true) {
@@ -191,10 +183,7 @@ export function events(
     let eventDate = initialDate + state.Move.time;
     for (let index = 0; index < MAXEVENTS; index++) {
       const candidate = state.Event[index]!;
-      if (
-        candidate.evcode === 0 ||
-        (candidate.evcode & E_GHOST) !== 0
-      ) {
+      if (candidate.evcode === 0 || (candidate.evcode & E_GHOST) !== 0) {
         continue;
       }
       if (candidate.date < eventDate) {
@@ -221,13 +210,7 @@ export function events(
       case E_SNOVA:
         // Supernovae immediately schedule their statistical successor.
         dependencies.supernova(-1, 0);
-        xresched(
-          state,
-          event,
-          E_SNOVA,
-          1,
-          scheduleTrace(state, dependencies),
-        );
+        xresched(state, event, E_SNOVA, 1, scheduleTrace(state, dependencies));
         break;
       case E_LRTB: {
         // Requeue before the pull; docked ships are immune to this event.
@@ -291,13 +274,7 @@ export function events(
           );
           break;
         }
-        xresched(
-          state,
-          event,
-          E_KATSB,
-          1,
-          scheduleTrace(state, dependencies),
-        );
+        xresched(state, event, E_KATSB, 1, scheduleTrace(state, dependencies));
         const destruction = xsched(
           state,
           E_KDESB,
@@ -332,13 +309,7 @@ export function events(
       }
       case E_ISSUE: {
         // Only current, inhabited, Klingon-held systems can issue distress.
-        xresched(
-          state,
-          event,
-          E_ISSUE,
-          1,
-          scheduleTrace(state, dependencies),
-        );
+        xresched(state, event, E_ISSUE, 1, scheduleTrace(state, dependencies));
         if (state.Ship.distressed >= MAXDISTR) break;
         const target = findDistressTarget(state, dependencies.random);
         if (!target) break;
@@ -402,13 +373,7 @@ export function events(
           quadrant.qsystemname = event.systemname;
           break;
         }
-        xresched(
-          state,
-          event,
-          E_REPRO,
-          1,
-          scheduleTrace(state, dependencies),
-        );
+        xresched(state, event, E_REPRO, 1, scheduleTrace(state, dependencies));
         if (state.Now.klings === 127) break;
         if (quadrant.klings >= MAXKLQUAD) {
           const destination = findReproductionQuadrant(state, x, y);
@@ -429,8 +394,7 @@ export function events(
             srndreq: 0,
           });
           dependencies.compKlingonDistance(
-            state.Etc.klingon[0]!.dist !==
-              state.Etc.klingon[0]!.avgdist,
+            state.Etc.klingon[0]!.dist !== state.Etc.klingon[0]!.avgdist,
           );
         }
         state.Now.time = state.Now.resource / state.Now.klings;
@@ -438,13 +402,7 @@ export function events(
       }
       case E_SNAP:
         // Snapshot Quad/Event/Now for the negative time-portal case.
-        xresched(
-          state,
-          event,
-          E_SNAP,
-          1,
-          scheduleTrace(state, dependencies),
-        );
+        xresched(state, event, E_SNAP, 1, scheduleTrace(state, dependencies));
         captureTimeSnapshot(state);
         state.Game.snap = true;
         break;
@@ -462,11 +420,7 @@ export function events(
         break;
     }
 
-    if (
-      cancelRest &&
-      state.Move.resting &&
-      dependencies.confirmRestCancel()
-    ) {
+    if (cancelRest && state.Move.resting && dependencies.confirmRestCancel()) {
       state.Move.time = eventDate - initialDate;
     }
   }
@@ -479,17 +433,12 @@ export function events(
     if (state.Ship.cloaked) {
       state.Ship.energy -= state.Param.cloakenergy * state.Move.time;
     }
-    const regeneration = 1 - Math.exp(
-      -state.Param.regenfac * state.Move.time,
-    );
+    const regeneration = 1 - Math.exp(-state.Param.regenfac * state.Move.time);
     state.Ship.shield +=
       (state.Param.shield - state.Ship.shield) * regeneration;
     state.Ship.energy +=
       (state.Param.energy - state.Ship.energy) * regeneration;
-    if (
-      dependencies.damaged(LIFESUP) &&
-      state.Ship.cond !== DOCKED
-    ) {
+    if (dependencies.damaged(LIFESUP) && state.Ship.cond !== DOCKED) {
       state.Ship.reserves -= state.Move.time;
     }
   }

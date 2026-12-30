@@ -14,7 +14,5 @@ export function out(device: number, write: (text: string) => void): void {
   }
 
   const verb = definition.name.endsWith("s") ? "are" : "is";
-  write(
-    `${definition.person} reports ${definition.name} ${verb} damaged\n`,
-  );
+  write(`${definition.person} reports ${definition.name} ${verb} damaged\n`);
 }

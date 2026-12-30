@@ -6,12 +6,7 @@
 
 import type { Random } from "./ranf.js";
 import { reschedule } from "./schedule.js";
-import {
-  E_FIXDV,
-  NQUADS,
-  NSECTS,
-  type GameState,
-} from "./trek.js";
+import { E_FIXDV, NQUADS, NSECTS, type GameState } from "./trek.js";
 
 export interface DumpDependencies {
   random: Random;
@@ -38,9 +33,7 @@ export function dumpme(
   state.Move.time += delay;
 
   if (blackHole) {
-    dependencies.write(
-      `${state.Ship.shipname} falls into a black hole.\n`,
-    );
+    dependencies.write(`${state.Ship.shipname} falls into a black hole.\n`);
   } else {
     dependencies.write(
       "Computer applies full reverse power to avoid hitting the\n" +

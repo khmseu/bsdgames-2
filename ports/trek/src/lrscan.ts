@@ -21,30 +21,18 @@ export function lrscan(
   write(
     `Long range scan for quadrant ${state.Ship.quadx},${state.Ship.quady}\n\n`,
   );
-  for (
-    let y = state.Ship.quady - 1;
-    y <= state.Ship.quady + 1;
-    y++
-  ) {
+  for (let y = state.Ship.quady - 1; y <= state.Ship.quady + 1; y++) {
     write(y < 0 || y >= NQUADS ? "      " : `     ${y}`);
   }
 
-  for (
-    let x = state.Ship.quadx - 1;
-    x <= state.Ship.quadx + 1;
-    x++
-  ) {
+  for (let x = state.Ship.quadx - 1; x <= state.Ship.quadx + 1; x++) {
     write("\n  -------------------\n");
     if (x < 0 || x >= NQUADS) {
       write("  !  *  !  *  !  *  !");
       continue;
     }
     write(`${x} !`);
-    for (
-      let y = state.Ship.quady - 1;
-      y <= state.Ship.quady + 1;
-      y++
-    ) {
+    for (let y = state.Ship.quady - 1; y <= state.Ship.quady + 1; y++) {
       if (y < 0 || y >= NQUADS) {
         write("  *  !");
         continue;

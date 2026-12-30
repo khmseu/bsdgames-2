@@ -65,7 +65,10 @@ test("setup initializes parameters, galaxy, events, and starting callbacks", () 
   assert.equal(state.Param.time, 14);
   assert.equal(state.Param.klings, 30);
   assert.equal(state.Param.klingpwr, 550);
-  assert.equal(state.Param.damprob.reduce((a, b) => a + b, 0), 1000);
+  assert.equal(
+    state.Param.damprob.reduce((a, b) => a + b, 0),
+    1000,
+  );
   assert.equal(state.Param.damfac[COMPUTER], Math.log(3.5));
   assert.equal(state.Param.damfac[14], 0);
   assert.equal(state.Param.eventdly[E_ISSUE], 1);

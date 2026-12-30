@@ -102,8 +102,7 @@ export function abandon(
     }
   }
 
-  let probability =
-    state.Param.damprob[SHUTTLE]! + state.Param.damprob[CLOAK]!;
+  let probability = state.Param.damprob[SHUTTLE]! + state.Param.damprob[CLOAK]!;
   state.Param.damprob[SHUTTLE] = 0;
   state.Param.damprob[CLOAK] = 0;
   while (probability > 0) {

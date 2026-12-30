@@ -66,8 +66,7 @@ function automaticBanks(
   for (let index = 0; index < count; index++) {
     const klingon = state.Etc.klingon[index]!;
     const distanceFactor =
-      (ALPHA * BETA * OMEGA) /
-      (klingon.dist * klingon.dist + EPSILON);
+      (ALPHA * BETA * OMEGA) / (klingon.dist * klingon.dist + EPSILON);
     const angleFactor = distanceFactor * GAMMA;
     required[index] = Math.floor(klingon.power / angleFactor + 0.5);
     const bank = banks[index]!;
@@ -181,9 +180,7 @@ export function phaser(
     state.Ship.energy -= used;
   } else {
     if (state.Etc.nkling <= 0) {
-      dependencies.write(
-        "Sulu: But there are no Klingons in this quadrant\n",
-      );
+      dependencies.write("Sulu: But there are no Klingons in this quadrant\n");
       return;
     }
     dependencies.write("Phasers locked on target.  ");
@@ -221,9 +218,7 @@ export function phaser(
        * one.
        */
       let distanceFactor =
-        (BETA + dependencies.random.franf()) *
-        (ALPHA + bank.spread) *
-        OMEGA;
+        (BETA + dependencies.random.franf()) * (ALPHA + bank.spread) * OMEGA;
       distanceFactor /= klingon.dist * klingon.dist + EPSILON;
       distanceFactor *= bank.units;
       const actualAngle = Math.atan2(
@@ -251,5 +246,6 @@ export function phaser(
   }
 
   for (const bank of banks) extra += bank.units;
-  if (extra > 0) dependencies.write(`\n${extra} units expended on empty space\n`);
+  if (extra > 0)
+    dependencies.write(`\n${extra} units expended on empty space\n`);
 }

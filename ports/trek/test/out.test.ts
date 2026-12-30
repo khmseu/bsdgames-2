@@ -29,9 +29,15 @@ test("checkOut permits a damaged device only while docked", () => {
   state.Event[0]!.systemname = PHASER;
   const output: string[] = [];
 
-  assert.equal(checkOut(state, PHASER, (text) => output.push(text)), true);
+  assert.equal(
+    checkOut(state, PHASER, (text) => output.push(text)),
+    true,
+  );
   state.Ship.cond = DOCKED;
-  assert.equal(checkOut(state, PHASER, (text) => output.push(text)), false);
+  assert.equal(
+    checkOut(state, PHASER, (text) => output.push(text)),
+    false,
+  );
   assert.equal(output.at(-1), "  Using starbase phasers\n");
 });
 

@@ -102,9 +102,11 @@ test("events resolves repairs and recalibrates life support and SINS", () => {
   assert.equal(state.Ship.reserves, 8);
   assert.equal(state.Ship.sinsbad, true);
   assert.ok(
-    output.join("").includes(
-      `${DEVICES[SINS]!.person} reports repair work on the ${DEVICES[SINS]!.name} finished.`,
-    ),
+    output
+      .join("")
+      .includes(
+        `${DEVICES[SINS]!.person} reports repair work on the ${DEVICES[SINS]!.name} finished.`,
+      ),
   );
 });
 
