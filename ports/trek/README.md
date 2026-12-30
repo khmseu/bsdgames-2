@@ -18,6 +18,8 @@ original units are ported:
 - `trek.h` — constants, state structures, devices, and system names
 - `ranf.c` — random range and fractional helpers
 - `autover.c` — automatic supernova override
+- `systemname.c` — inhabited and distressed starsystem name lookup
+- `damaged.c` — device repair-event lookup
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
