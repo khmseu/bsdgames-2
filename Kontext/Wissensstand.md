@@ -30,6 +30,7 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
 | REQ-002 | Pandoc im Dev Container bereitstellen. | Nutzerangabe, aktuelle Unterhaltung; KP-002 |
 | REQ-003 | Eine Vue/TypeScript/Node-Oberflaeche fuer den bestehenden TypeScript/Node-Trek-Port bereitstellen; bestehende Quellen moeglichst wenig aendern und das Spielverhalten erhalten. | Nutzerangabe, Sitzung bfb23a22-c46c-49ec-b0ff-b114b3eb954e; KP-003 |
 | REQ-004 | Fuer den Oberflaechentest den internen VS-Code-Browser verwenden. | Nutzerangabe, Sitzung bfb23a22-c46c-49ec-b0ff-b114b3eb954e; KP-004 |
+| REQ-005 | Das Log soll mehr Zeilen fuer Status- und Sensorberichte anzeigen und bis zum Spielbeginn zurueckscrollen lassen. | Nutzerangabe und beschlossener Plan, Sitzung 30c74f72-d58a-4817-8732-d83072392bf1; KP-005 |
 | DEC-001 | Anweisungen, Agents und Skills selektiv schreibgeschuetzt einbinden. | Umsetzung; KP-001 |
 
 ## Offene Fragen und Risiken
@@ -39,9 +40,8 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
 - Die eingebundenen Host-Pfade muessen vorhanden sein.
 - Das Trek-Web-UI ist nur fuer vertrauenswuerdige lokale Benutzer gedacht und
   unterstuetzt jeweils eine Sitzung; Tab-Schliessen oder Neuladen beendet sie.
-- Die Darstellung wurde nicht in einem Browser visuell geprueft.
-- Fuer den gewuenschten internen VS-Code-Browser ist in dieser Sitzung kein
-  Browser-Steuerungswerkzeug verfuegbar (KP-004).
+- Das vollstaendige Log bleibt nur waehrend der laufenden Browser-Sitzung im
+  Speicher; sehr lange Spiele koennen entsprechend mehr Speicher benoetigen.
 
 ## Arbeitsstand und Nachweise
 
@@ -64,12 +64,19 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
   [README](../ports/trek/README.md#browser-interface).
 - Am 2026-12-30: Web-Build und ein Integrationstest fuer echten CLI-Start,
   Eingaben, Ende, Folgesitzung und abgelehnte Verbindungen erfolgreich;
-  128 bestehende CLI-Tests erfolgreich. Keine visuelle Browserpruefung.
+  128 bestehende CLI-Tests erfolgreich.
+- Am 2026-12-30: Interner VS-Code-Browser erreichbar und Trek-Spielablauf
+  geprueft. Das vergroesserte Log behaelt die laufende Spielhistorie, folgt
+  neuer Ausgabe nur am unteren Rand und wird fuer eine neue Sitzung geleert.
+  Drei Webtests erfolgreich, darunter Tests fuer mehr als 200.000 Zeichen und
+  Scroll-Verhalten; Desktop- und schmale Darstellung sowie echtes Scrollen im
+  Browser geprueft (KP-005).
+- Am 2026-12-30: Der Computer-Request `?` zeigt die gueltigen Eingaben und
+  fragt erneut; ungueltige Requests werden ebenfalls erneut abgefragt. Im
+  Web-Integrationstest und mit 128 CLI-Tests geprueft (KP-006). Bereits
+  laufende Spielprozesse verwenden weiterhin den vorherigen Programmstand.
 
 ## Naechste Schritte
-
-Trek-Oberflaeche mit dem internen VS-Code-Browser pruefen, sobald dessen
-Steuerung verfuegbar ist (REQ-003, REQ-004, KP-004).
 
 Container neu erstellen, Pandoc und die Erkennung der benoetigten
 Copilot-Anpassungen pruefen; gegebenenfalls Q-001 mit dem Nutzer klaeren.

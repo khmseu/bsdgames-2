@@ -1,22 +1,23 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { createTranscript } from "./transcript";
 
 type ServerMessage =
   | { type: "output"; text: string }
   | { type: "error"; text: string }
   | { type: "exit"; code: number | null; signal: string | null };
 
-const transcript = ref("");
 const entry = ref("");
 const status = ref<"connecting" | "connected" | "ended" | "error">("connecting");
 const notice = ref("");
 const screen = ref<HTMLElement>();
+const { transcript, append, clear } = createTranscript(screen);
 const input = ref<HTMLInputElement>();
 let socket: WebSocket | undefined;
 
 const commandReady = computed(() => /\nCommand: $/.test(transcript.value));
 const prompt = computed(() => {
-  const last = transcript.value.split("\n").at(-1)?.trim();
+  const last = transcript.value.slice(transcript.value.lastIndexOf("\n") + 1).trim();
   if (!last || last.length > 80) return "Awaiting transmission";
   return last;
 });
@@ -29,16 +30,9 @@ const actions = [
   { command: "?", label: "Command list", key: "06" },
 ];
 
-function append(text: string) {
-  transcript.value = (transcript.value + text).slice(-200_000);
-  void nextTick(() => {
-    if (screen.value) screen.value.scrollTop = screen.value.scrollHeight;
-  });
-}
-
 function connect() {
   if (socket && socket.readyState < WebSocket.CLOSING) return;
-  transcript.value = "";
+  clear();
   notice.value = "";
   status.value = "connecting";
   const protocol = location.protocol === "https:" ? "wss:" : "ws:";

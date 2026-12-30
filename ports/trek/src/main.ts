@@ -416,6 +416,9 @@ class Runtime {
       const type = (await this.prompt("Request")).toLowerCase();
       let request: ComputerRequest | undefined;
       switch (type) {
+        case "?":
+          this.write("chart trajectory course move score pheff warpcost impcost distresslist\n");
+          continue;
         case "chart": request = { type: "chart" }; break;
         case "trajectory": request = { type: "trajectory" }; break;
         case "score": request = { type: "score" }; break;
@@ -454,6 +457,7 @@ class Runtime {
         }
         default:
           this.write("invalid input; ? for valid inputs\n");
+          continue;
       }
       if (request) {
         computer(this.state, request, {
