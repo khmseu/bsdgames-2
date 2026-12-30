@@ -2,6 +2,9 @@
 
 > Converted from the original BSD manual-page source. Copyright (c) 1980,
 > 1993, The Regents of the University of California. All rights reserved.
+## Name
+ trek
+ trekkie game
 
 ## Synopsis
 
@@ -31,29 +34,29 @@ will tell you what it expects if you just type in a question mark.
 
 ```text
 abandon
-capture
-cloak up/down
-computer request; ...
-damages
+ca·pture
+cl·oak u·p/d·own
+c·omputer request; ...
+da·mages
 destruct
-dock
+do·ck
 help
-impulse course distance
-lrscan
-move course distance
-phasers automatic amount
-phasers manual amt1 course1 spread1 ...
-torpedo course [yes] angle/no
+i·mpulse course distance
+l·rscan
+m·ove course distance
+p·hasers a·utomatic amount
+p·hasers m·anual amt1 course1 spread1 ...
+t·orpedo course [y·es] angle/n·o
 ram course distance
-rest time
+r·est time
 shell
-shields up/down
-srscan [yes/no]
-status
-terminate yes/no
-undock
-visual course
-warp warp_factor
+sh·ields u·p/d·own
+s·rscan [y·es/n·o]
+st·atus
+terminate y·es/n·o
+u·ndock
+v·isual course
+w·arp warp_factor
 ```
 
 ## Author

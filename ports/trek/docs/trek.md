@@ -8,9 +8,25 @@ Copyright (c) 1980, 1993, The Regents of the University of California. All
 rights reserved. Distributed under the BSD terms reproduced in
 [`LICENSE`](../LICENSE).
 
-By Eric Allman  
-University of California  
-Berkeley
+```text
+|****||||*****||||||*||||||****|
+*||||||||||*|||||||*|*|||||*|||*
+|***|||||||*||||||*****||||****|
+||||*||||||*||||||*|||*||||*||*|
+****|||||||*||||||*|||*||||*|||*
+
+*****||||****|||||*****||||*|||*
+||*||||||*|||*||||*||||||||*||*|
+||*||||||****|||||***||||||***||
+||*||||||*||*|||||*||||||||*||*|
+||*||||||*|||*||||*****||||*|||*
+```
+
+by
+
+   Eric Allman<br>
+   University of California
+   Berkeley
 
 ## Introduction
 
@@ -82,9 +98,9 @@ Short range sensor scan
 8 . . . K . . . . . . 8   time left      6.43
 9 . . . . . . * . . . 9   life support   damaged, reserves = 2.4
   0 1 2 3 4 5 6 7 8 9
-```
 
 Distressed Starsystem Marcus XII
+```
 
 The cast of characters is as follows:
 
