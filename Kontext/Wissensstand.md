@@ -75,6 +75,9 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
   fragt erneut; ungueltige Requests werden ebenfalls erneut abgefragt. Im
   Web-Integrationstest und mit 128 CLI-Tests geprueft (KP-006). Bereits
   laufende Spielprozesse verwenden weiterhin den vorherigen Programmstand.
+- Am 2026-12-30: Die `tabindex`-Warnung am Log wurde behoben; ein befuelltes
+  Log bleibt per Tastatur fokussierbar und scrollbar. Webtests und eine
+  Browserpruefung mit Tab und Home erfolgreich (KP-007).
 
 ## Naechste Schritte
 

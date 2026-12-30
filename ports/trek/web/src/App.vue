@@ -15,7 +15,7 @@ const { transcript, append, clear } = createTranscript(screen);
 const input = ref<HTMLInputElement>();
 let socket: WebSocket | undefined;
 
-const commandReady = computed(() => /\nCommand: $/.test(transcript.value));
+const commandReady = computed(() => transcript.value.endsWith("\nCommand: "));
 const prompt = computed(() => {
   const last = transcript.value.slice(transcript.value.lastIndexOf("\n") + 1).trim();
   if (!last || last.length > 80) return "Awaiting transmission";
@@ -110,7 +110,7 @@ onBeforeUnmount(() => socket?.close());
             <div><span class="section-number">01 /</span><h2 id="console-title">SHIP'S LOG</h2></div>
             <span class="live"><i></i> LIVE TRANSMISSION</span>
           </div>
-          <div ref="screen" class="transcript" tabindex="0" role="log" aria-label="Game transcript">
+          <div ref="screen" class="transcript" :tabindex="transcript ? 0 : undefined" role="log" aria-label="Game transcript">
             <pre>{{ transcript || "Establishing connection to the Enterprise…" }}</pre>
           </div>
           <div v-if="notice" class="notice" role="alert">{{ notice }}</div>

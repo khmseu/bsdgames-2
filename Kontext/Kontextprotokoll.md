@@ -113,3 +113,13 @@ Sicht steht im [Wissensstand](./Wissensstand.md).
   sowie die 128 bestehenden CLI-Tests erfolgreich. Die laufende Sitzung des
   Nutzers wurde fuer die Pruefung nicht unterbrochen; ein neuer Spielprozess
   ist erforderlich, um die Aenderung dort zu verwenden.
+
+### KP-007 - Tastaturzugang zum Log
+
+- Dokumentiert und Ereignisdatum: 2026-12-30; Quelle SRC-004.
+- Nutzerangabe: Die `tabindex`-Warnung am Spiel-Log soll behoben werden.
+- Umsetzung: Das Log bleibt bei vorhandener Ausgabe fokussierbar und behaelt
+  seine Log-Rolle; ohne Ausgabe wird kein `tabindex` gesetzt.
+- Pruefung: Keine Diagnose mehr am Vue-Element; drei Webtests erfolgreich.
+  In einer separaten Browsersitzung fokussierte Tab das befuellte Log und Home
+  scrollte zum Anfang. Die bestehende Spielsitzung blieb unangetastet.
