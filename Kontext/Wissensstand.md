@@ -4,21 +4,23 @@
 
 - Projekt: bsdgames-2, Repository-Wurzel.
 - Aktualisiert: 2026-12-30.
-- Quellen: aktuelle Unterhaltung und `.devcontainer`-Konfiguration.
+- Quellen: dokumentierte Unterhaltungen, `.devcontainer`-Konfiguration sowie
+  der Trek-Port und die neue Oberflaeche (KP-003).
 - Fruehere Gespraeche und weitere Projekthistorie nicht rekonstruiert.
 - Verlauf: [Kontextprotokoll](./Kontextprotokoll.md).
 
 ## Auftrag und Ziel
 
-Nutzerangabe: Benutzerweite Copilot-Konfiguration im Dev Container verfuegbar
-machen (REQ-001, KP-001).
+Nutzerangaben: Benutzerweite Copilot-Konfiguration im Dev Container verfuegbar
+machen (REQ-001, KP-001); eine zusaetzliche Trek-Oberflaeche erstellen
+(REQ-003, KP-003).
 
 ## Rahmenbedingungen und Wissenslandkarte
 
 Der Dev Container verwendet den Benutzer `node`; Konfiguration und Hinweise
 stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
-[README](../.devcontainer/README.md). Andere Projektbereiche wurden nicht
-untersucht.
+[README](../.devcontainer/README.md). Trek-Port und Startanleitung stehen in
+[ports/trek](../ports/trek) und dessen [README](../ports/trek/README.md).
 
 ## Anforderungen und Entscheidungen
 
@@ -26,6 +28,7 @@ untersucht.
 | --- | --- | --- |
 | REQ-001 | Benutzerweite Copilot-Konfiguration im Container bereitstellen. | Nutzerangabe, aktuelle Unterhaltung; KP-001 |
 | REQ-002 | Pandoc im Dev Container bereitstellen. | Nutzerangabe, aktuelle Unterhaltung; KP-002 |
+| REQ-003 | Eine Vue/TypeScript/Node-Oberflaeche fuer den bestehenden TypeScript/Node-Trek-Port bereitstellen; bestehende Quellen moeglichst wenig aendern und das Spielverhalten erhalten. | Nutzerangabe, Sitzung bfb23a22-c46c-49ec-b0ff-b114b3eb954e; KP-003 |
 | DEC-001 | Anweisungen, Agents und Skills selektiv schreibgeschuetzt einbinden. | Umsetzung; KP-001 |
 
 ## Offene Fragen und Risiken
@@ -33,6 +36,9 @@ untersucht.
 - Q-001: Ob zusaetzlich Einstellungen, MCP-Server oder Authentifizierung im
   Container gewuenscht sind, ist offen; diese werden nicht eingebunden.
 - Die eingebundenen Host-Pfade muessen vorhanden sein.
+- Das Trek-Web-UI ist nur fuer vertrauenswuerdige lokale Benutzer gedacht und
+  unterstuetzt jeweils eine Sitzung; Tab-Schliessen oder Neuladen beendet sie.
+- Die Darstellung wurde nicht in einem Browser visuell geprueft.
 
 ## Arbeitsstand und Nachweise
 
@@ -49,13 +55,23 @@ untersucht.
   einem temporaeren Container aus dem bestehenden Projektimage installiert und
   eine Markdown-zu-HTML-Konvertierung erfolgreich geprueft. Ein neu gebautes
   Dev-Container-Image ist noch nicht nachgewiesen.
+- Trek-UI implementiert: [web](../ports/trek/web) startet den unveraenderten
+  CLI-Prozess ueber einen lokalen Node-Server; Spielstaende werden mit der CLI
+  im Trek-Verzeichnis geteilt. Die Anleitung steht in der
+  [README](../ports/trek/README.md#browser-interface).
+- Am 2026-12-30: Web-Build und ein Integrationstest fuer echten CLI-Start,
+  Eingaben, Ende, Folgesitzung und abgelehnte Verbindungen erfolgreich;
+  128 bestehende CLI-Tests erfolgreich. Keine visuelle Browserpruefung.
 
 ## Naechste Schritte
+
+Trek-Oberflaeche bei Gelegenheit im Browser pruefen (REQ-003, KP-003).
 
 Container neu erstellen, Pandoc und die Erkennung der benoetigten
 Copilot-Anpassungen pruefen; gegebenenfalls Q-001 mit dem Nutzer klaeren.
 
 ## Einstieg fuer Folgechat
 
-Projektanweisungen, diesen Wissensstand und [KP-001](./Kontextprotokoll.md)
-lesen; Aussagen vor weiterer Arbeit an den Quellartefakten pruefen.
+Projektanweisungen, diesen Wissensstand und die relevanten Eintraege
+[KP-001 und KP-003](./Kontextprotokoll.md) lesen; Aussagen vor weiterer Arbeit
+an den Quellartefakten pruefen.

@@ -65,6 +65,26 @@ npm run build
 npm exec trek
 ```
 
+## Browser interface
+
+The [Vue interface](web/) runs the same CLI game through a local Node.js
+server, without changing the game rules. From this directory:
+
+```sh
+npm install
+npm install --prefix web
+npm run build --prefix web
+npm start --prefix web
+```
+
+Open <http://127.0.0.1:3000>. Set `PORT` to use another local port.
+The interface supports one game at a time; closing or refreshing its tab ends
+that session. Use the existing `dump` and restart prompts to save and restore
+games. The server runs the CLI in this directory, so it shares `trek.dump`
+with a CLI started here. The server binds to loopback and has no user
+authentication; it is intended only for trusted local users, not public
+deployment. Run its integration test with `npm test --prefix web`.
+
 ## Documentation
 
 The original documentation is retained under `docs/`, with Markdown conversions:
