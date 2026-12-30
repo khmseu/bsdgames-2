@@ -17,6 +17,7 @@ export function completeName(
   abbreviation: string,
   full: string,
 ): boolean {
+  if (input.length < abbreviation.length) return false;
   if (!input.startsWith(abbreviation)) return false;
   const rest = input.slice(abbreviation.length);
   if (!rest) return true;

@@ -128,9 +128,55 @@ class Runtime {
     return value;
   }
 
+  private async setupLength(): Promise<number | undefined> {
+    while (true) {
+      const input = (await this.prompt("What length game (1/2/4)")).toLowerCase();
+      if (input === "?") {
+        this.write("short medium long restart\n");
+        continue;
+      }
+      const numeric = getintpar(input);
+      if (numeric !== undefined && [1, 2, 4].includes(numeric)) return numeric;
+      const match = getcodpar(input, [
+        { abbreviation: "s", full: "hort", value: 1 },
+        { abbreviation: "m", full: "edium", value: 2 },
+        { abbreviation: "l", full: "ong", value: 4 },
+      ]);
+      if (match) return match.value;
+      this.write("invalid input; ? for valid inputs\n");
+    }
+  }
+
+  private async setupSkill(): Promise<number | undefined> {
+    while (true) {
+      const input = (await this.prompt("What skill game (1-6)")).toLowerCase();
+      if (input === "?") {
+        this.write("novice fair good expert commodore impossible\n");
+        continue;
+      }
+      const numeric = getintpar(input);
+      if (numeric !== undefined && numeric >= 1 && numeric <= 6) return numeric;
+      const match = getcodpar(input, [
+        { abbreviation: "n", full: "ovice", value: 1 },
+        { abbreviation: "f", full: "air", value: 2 },
+        { abbreviation: "g", full: "ood", value: 3 },
+        { abbreviation: "e", full: "xpert", value: 4 },
+        { abbreviation: "c", full: "ommodore", value: 5 },
+        { abbreviation: "i", full: "mpossible", value: 6 },
+      ]);
+      if (match) return match.value;
+      this.write("invalid input; ? for valid inputs\n");
+    }
+  }
+
   private async yesNo(label: string): Promise<boolean> {
     while (true) {
-      const answer = getynpar(await this.prompt(label));
+      const input = (await this.prompt(label)).toLowerCase();
+      if (input === "?") {
+        this.write("yes no\n");
+        continue;
+      }
+      const answer = getynpar(input);
       if (answer !== undefined) return answer;
       this.write("invalid input; ? for valid inputs\n");
     }
@@ -378,13 +424,20 @@ class Runtime {
   }
 
   private async commandPhaser(): Promise<void> {
-    const mode = getcodpar(
-      (await this.prompt("Manual or automatic")).toLowerCase(),
-      [
+    let mode: "manual" | "automatic" | undefined;
+    while (mode === undefined) {
+      const input = (await this.prompt("Manual or automatic")).toLowerCase();
+      if (input === "?") {
+        this.write("manual automatic\n");
+        continue;
+      }
+      mode = getcodpar(input, [
         { abbreviation: "m", full: "anual", value: "manual" as const },
         { abbreviation: "a", full: "utomatic", value: "automatic" as const },
-      ],
-    )?.value;
+      ])?.value;
+      if (mode === undefined)
+        this.write("invalid input; ? for valid inputs\n");
+    }
     if (mode === "automatic") {
       const units = await this.integer("Units to fire");
       if (units !== undefined) {
@@ -420,15 +473,29 @@ class Runtime {
 
   /** Parse and execute one original computer-request session. */
   private async commandComputer(): Promise<void> {
+    const computerRequests = [
+      { abbreviation: "ch", full: "art", value: "chart" },
+      { abbreviation: "t", full: "rajectory", value: "trajectory" },
+      { abbreviation: "c", full: "ourse", value: "course" },
+      { abbreviation: "m", full: "ove", value: "move" },
+      { abbreviation: "s", full: "core", value: "score" },
+      { abbreviation: "p", full: "heff", value: "pheff" },
+      { abbreviation: "w", full: "arpcost", value: "warpcost" },
+      { abbreviation: "i", full: "mpcost", value: "impcost" },
+      { abbreviation: "d", full: "istresslist", value: "distresslist" },
+    ] as const;
+
     while (true) {
       const type = (await this.prompt("Request")).toLowerCase();
+      if (type === "?") {
+        this.write(
+          "chart trajectory course move score pheff warpcost impcost distresslist\n",
+        );
+        continue;
+      }
+      const requestName = getcodpar(type, computerRequests)?.value;
       let request: ComputerRequest | undefined;
-      switch (type) {
-        case "?":
-          this.write(
-            "chart trajectory course move score pheff warpcost impcost distresslist\n",
-          );
-          continue;
+      switch (requestName) {
         case "chart":
           request = { type: "chart" };
           break;
@@ -555,8 +622,7 @@ class Runtime {
           });
         }
       },
-      shield: (argument: unknown) =>
-        shield(this.state, Number(argument), this.shieldDependencies()),
+      shield: () => this.commandShield(),
       srscan: (argument: unknown) =>
         srscan(this.state, Number(argument), {
           checkOut: this.checkOut,
@@ -582,6 +648,52 @@ class Runtime {
         if (factor !== undefined) setwarp(this.state, factor, this.write);
       },
     };
+  }
+
+  private async commandShield(): Promise<void> {
+    let setting: boolean | undefined;
+    const inline = this.pending.shift();
+    if (inline !== undefined) {
+      if (inline === "?") {
+        this.write("up down\n");
+      } else {
+        setting = getcodpar(inline.toLowerCase(), [
+          { abbreviation: "u", full: "p", value: true },
+          { abbreviation: "d", full: "own", value: false },
+        ])?.value;
+        if (setting !== undefined) {
+          const resolvedSetting = setting;
+          shield(this.state, 0, {
+            ...this.shieldDependencies(),
+            hasInlineSetting: () => true,
+            readSetting: () => resolvedSetting,
+          });
+          return;
+        }
+        this.write("invalid input; ? for valid inputs\n");
+      }
+    }
+
+    while (setting === undefined) {
+      const input = (await this.prompt("Up or down")).toLowerCase();
+      if (input === "?") {
+        this.write("up down\n");
+        continue;
+      }
+      setting = getcodpar(input, [
+        { abbreviation: "u", full: "p", value: true },
+        { abbreviation: "d", full: "own", value: false },
+      ])?.value;
+      if (setting === undefined)
+        this.write("invalid input; ? for valid inputs\n");
+    }
+    if (setting === undefined) return;
+    const resolvedSetting = setting;
+    shield(this.state, 0, {
+      ...this.shieldDependencies(),
+      hasInlineSetting: () => true,
+      readSetting: () => resolvedSetting,
+    });
   }
 
   private shieldDependencies() {
@@ -631,8 +743,8 @@ class Runtime {
         else this.write("cannot restart\n");
       }
       if (!restored || this.state.Param.klings === 0) {
-        const length = await this.integer("What length game (1/2/4)");
-        const skill = await this.integer("What skill game (1-6)");
+        const length = await this.setupLength();
+        const skill = await this.setupSkill();
         const password = await this.prompt("Enter a password");
         if (
           length === undefined ||

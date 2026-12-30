@@ -5,6 +5,8 @@ import { join } from "node:path";
 import test from "node:test";
 
 import {
+  completeName,
+  getcodpar,
   E_ENSLV,
   E_GHOST,
   E_HIDDEN,
@@ -18,6 +20,53 @@ import {
   restartgame,
   type HelpDependencies,
 } from "../src/index.js";
+
+test("coded parameters accept abbreviations and complete suffixes", () => {
+  const requests = [
+    { abbreviation: "ch", full: "art", value: "chart" },
+    { abbreviation: "t", full: "rajectory", value: "trajectory" },
+    { abbreviation: "c", full: "ourse", value: "course" },
+    { abbreviation: "m", full: "ove", value: "move" },
+  ] as const;
+
+  assert.equal(getcodpar("ch", requests)?.value, "chart");
+  assert.equal(getcodpar("chart", requests)?.value, "chart");
+  assert.equal(getcodpar("t", requests)?.value, "trajectory");
+  assert.equal(getcodpar("traj", requests)?.value, "trajectory");
+  assert.equal(getcodpar("c", requests)?.value, "course");
+  assert.equal(getcodpar("m", requests)?.value, "move");
+  assert.equal(getcodpar("cour", requests)?.value, "course");
+  assert.equal(getcodpar("cx", requests), undefined);
+  assert.equal(completeName("c", "ch", "art"), false);
+
+  const lengths = [
+    { abbreviation: "s", full: "hort", value: 1 },
+    { abbreviation: "m", full: "edium", value: 2 },
+    { abbreviation: "l", full: "ong", value: 4 },
+  ] as const;
+  assert.equal(getcodpar("short", lengths)?.value, 1);
+  assert.equal(getcodpar("m", lengths)?.value, 2);
+  assert.equal(getcodpar("lon", lengths)?.value, 4);
+
+  const skills = [
+    { abbreviation: "n", full: "ovice", value: 1 },
+    { abbreviation: "f", full: "air", value: 2 },
+    { abbreviation: "g", full: "ood", value: 3 },
+    { abbreviation: "e", full: "xpert", value: 4 },
+    { abbreviation: "c", full: "ommodore", value: 5 },
+    { abbreviation: "i", full: "mpossible", value: 6 },
+  ] as const;
+  assert.equal(getcodpar("nov", skills)?.value, 1);
+  assert.equal(getcodpar("c", skills)?.value, 5);
+  assert.equal(getcodpar("imp", skills)?.value, 6);
+
+  const shields = [
+    { abbreviation: "u", full: "p", value: true },
+    { abbreviation: "d", full: "own", value: false },
+  ] as const;
+  assert.equal(getcodpar("up", shields)?.value, true);
+  assert.equal(getcodpar("d", shields)?.value, false);
+});
 
 test("dumpssradio reveals hidden calls and clears ghosts", () => {
   const state = createGameState();

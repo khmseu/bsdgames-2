@@ -82,6 +82,16 @@ stehen in [devcontainer.json](../.devcontainer/devcontainer.json) und
   vorhandenen Node-Typen explizit ein; die `process`- und Node-Import-Diagnosen
   in `main.ts` sind verschwunden. 128 CLI- und drei Webtests erfolgreich
   (KP-008); andere unabhaengige Analysehinweise bleiben bestehen.
+- Am 2026-12-30: Computer-Requests werden wie in der Originalimplementierung
+  durch Abkuerzungen und vollstaendige Namen geparst. Reine kurze Abkuerzungen
+  werden nicht laenger als kuerzere Tabellen-Eintraege akzeptiert. 129 CLI- und
+  drei Webtests erfolgreich (KP-009).
+- Am 2026-12-30: Spiellaenge und Skill koennen als Namen eingegeben werden
+  (`short`/`medium`/`long`, `novice` bis `impossible`), numerische Werte bleiben
+  gueltig. `shield up` und `shield down` werden direkt ausgewertet (KP-010).
+- Wortkodierte Eingaben in Yes/No-, Phaser-, Computer-, Setup- und Schild-Prompts
+  akzeptieren `?`, zeigen die gueltigen Optionen und fragen erneut. Numerische
+  Prompts fuer Kurs, Entfernung und Warp bleiben numerisch (KP-011).
 
 ## Naechste Schritte
 

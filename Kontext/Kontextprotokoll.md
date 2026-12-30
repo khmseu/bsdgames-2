@@ -134,3 +134,48 @@ Sicht steht im [Wissensstand](./Wissensstand.md).
 - Pruefung: Die Node- und `process`-Diagnosen im Editor verschwanden; andere
   unabhaengige Analysehinweise bleiben bestehen. Alle 128 CLI-Tests und drei
   Webtests bestanden.
+
+### KP-009 - Abgekürzte Computer-Requests
+
+- Dokumentiert und Ereignisdatum: 2026-12-30; Quelle SRC-004.
+- Nutzerangabe: Computer-Requests sollten wie die urspruengliche Tabelle
+  abgekürzt eingegeben werden können.
+- Belegt: `commandComputer` verglich Request-Namen bisher mit exakten
+  `switch`-Faellen und akzeptierte daher keine Abkuerzungen.
+- Umsetzung: Der Computer-Request-Dispatcher verwendet nun dieselben
+  Abkuerzungstabellen wie die C-Originalimplementierung und `getcodpar`.
+  Die gemeinsame Namensprüfung verhindert zudem zu kurze Treffer wie `c` fuer
+  `chart`.
+- Pruefung: 129 CLI-Tests und drei Webtests bestanden. Der reale
+  WebSocket-Integrationstest verwendet `ch` fuer `chart`.
+
+### KP-010 - Setup- und Schild-Unterbefehle
+
+- Dokumentiert und Ereignisdatum: 2026-12-30; Quelle SRC-004.
+- Nutzerangabe: Weitere Unterbefehle wie Schild- und Setup-Optionen sollen
+  gemaess der Originalimplementierung funktionieren.
+- Belegt: Die Original-C-Implementierung verwendet benannte
+  Laengen-/Skill-Tabellen und ein Up/Down-Table fuer Schilde. Der TypeScript-
+  Port akzeptierte bisher nur Zahlen bzw. eine automatische Ja/Nein-Antwort.
+- Umsetzung: Setup-Namen werden ueber dieselbe Abkuerzungslogik geparst;
+  numerische Eingaben bleiben erhalten. `shield` prueft den nachfolgenden
+  Parameter `up` oder `down` und fragt bei fehlendem Parameter weiterhin nach
+  der Richtung.
+- Pruefung: 129 CLI-Tests und drei Webtests erfolgreich. Der Web-Integrationstest
+  startet mit `short` und `novice` und sendet `shield up`.
+
+### KP-011 - Fragezeichen in wortkodierten Prompts
+
+- Dokumentiert und Ereignisdatum: 2026-12-30; Quelle SRC-004.
+- Belegt: Wortkodierte Prompts fuer Yes/No, Phaser-Modus, Computer-Requests,
+  Setup-Laenge und -Skill sowie Schild-Richtung hatten nicht ueberall
+  konsistente `?`-Behandlung.
+- Umsetzung: Jeder solche Prompt zeigt bei `?` die gueltigen Namen/Abkuerzungen
+  und wiederholt die Eingabeaufforderung. Ungueltige Werte zeigen ebenfalls die
+  Hinweiszeile und werden erneut abgefragt.
+- Abgrenzung: Numerische Eingaben wie Kurs, Entfernung, Einheiten, Warp-Faktor
+  und Richtung verwenden keine Worttabellen; `?` ist dort kein numerischer
+  Ersatzwert und wird weiterhin als ungueltige Zahl behandelt.
+- Pruefung: Erweiterter WebSocket-Integrationstest sendet `?` fuer Yes/No,
+  Setup-Laenge, Setup-Skill, Phaser-Modus, Computer-Request und Schild-Richtung;
+  drei Webtests erfolgreich. Die volle CLI-Suite besteht weiterhin.
