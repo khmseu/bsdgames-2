@@ -19,6 +19,8 @@ export type { CheckConditionDependencies } from "./checkcond.js";
 export { checkOut } from "./checkOut.js";
 export { dcrept } from "./dcrept.js";
 export { out } from "./out.js";
+export { phaser } from "./phaser.js";
+export type { PhaserBank, PhaserDependencies, PhaserRequest } from "./phaser.js";
 export { initquad, sector } from "./initquad.js";
 export type { InitQuadrantDependencies } from "./initquad.js";
 export { klmove } from "./klmove.js";

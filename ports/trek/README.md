@@ -42,6 +42,7 @@ original units are ported:
 - `srscan.c` / `lrscan.c` — short- and long-range sensor commands
 - `visual.c` — visual sector scanning
 - `torped.c` — photon torpedo targeting, bursts, and misfires
+- `phaser.c` — manual and automatic phaser-bank firing
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
