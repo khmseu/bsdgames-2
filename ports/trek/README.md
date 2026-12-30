@@ -50,6 +50,7 @@ original units are ported:
 - `events.c` — timed simulation events and resource progression
 - `setup.c` — game parameters, galaxy generation, and initial sequence
 - `computer.c` — chart, trajectory, course, cost, and distress requests
+- `help.c`, `dumpssradio.c`, and `dumpgame.c` — rescue, radio, and save/restart
 
 The remaining source units and their dependency order are tracked in
 [`PORT-PLAN.md`](PORT-PLAN.md). The executable `trek` entry point will be added
